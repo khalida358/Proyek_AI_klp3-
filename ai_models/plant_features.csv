@@ -1,0 +1,301 @@
+﻿plant_id,plant_name,category,light,humidity,temp_min,temp_max,growth_rate
+aglaonema,Aglaonema,Houseplants - Low Maintenance,lowIndirect,medium,18,27,moderate
+aglaonema-pink-star,Aglaonema Pink Star,Houseplants - Low Maintenance,brightIndirect,medium,18,27,moderate
+aglaonema-red-valentine,Red Valentine Aglaonema,Houseplants - Low Maintenance,brightIndirect,medium,18,27,moderate
+aglaonema-sparkling-sarah,Aglaonema Sparkling Sarah,Houseplants - Low Maintenance,brightIndirect,medium,18,27,moderate
+aralia-ming,Ming Aralia,Houseplants - Low Maintenance,brightIndirect,medium,18,24,moderate
+aspidistra-variegated,Variegated Cast Iron,Houseplants - Low Maintenance,lowIndirect,low,10,24,slow
+cast-iron-plant,Cast Iron Plant,Houseplants - Low Maintenance,lowIndirect,low,7,27,slow
+dracaena-fragrans,Dracaena Fragrans,Houseplants - Low Maintenance,lowIndirect,medium,18,24,slow
+dracaena-goldieana,Dracaena Goldieana,Houseplants - Low Maintenance,brightIndirect,high,18,27,slow
+dracaena-limelight,Dracaena Limelight,Houseplants - Low Maintenance,brightIndirect,medium,18,27,slow
+dracaena-marginata,Dracaena Marginata,Houseplants - Low Maintenance,lowIndirect,medium,18,24,slow
+dracaena-song-of-india,Song of India,Houseplants - Low Maintenance,brightIndirect,medium,18,27,slow
+dracaena-warneckii,Dracaena Warneckii,Houseplants - Low Maintenance,brightIndirect,medium,18,27,slow
+false-aralia,False Aralia,Houseplants - Low Maintenance,brightIndirect,medium,18,24,moderate
+peace-lily-sensation,Peace Lily Sensation,Houseplants - Low Maintenance,lowIndirect,medium,18,27,moderate
+peperomia-ginny,Peperomia Ginny,Houseplants - Low Maintenance,brightIndirect,medium,18,27,moderate
+philodendron-congo,Philodendron Congo,Houseplants - Low Maintenance,lowIndirect,medium,18,27,moderate
+pilea-glauca,Silver Sparkle Pilea,Houseplants - Low Maintenance,brightIndirect,high,18,27,fast
+pothos,Pothos,Houseplants - Low Maintenance,brightIndirect,medium,18,27,fast
+pothos-cebu-blue,Cebu Blue Pothos,Houseplants - Low Maintenance,brightIndirect,medium,16,29,fast
+pothos-jade,Jade Pothos,Houseplants - Low Maintenance,lowIndirect,medium,18,27,fast
+sansevieria-cylindrica,Cylindrical Snake Plant,Houseplants - Low Maintenance,brightIndirect,low,18,27,slow
+sansevieria-hahnii,Bird's Nest Snake Plant,Houseplants - Low Maintenance,brightIndirect,low,18,27,slow
+sansevieria-moonshine,Moonshine Snake Plant,Houseplants - Low Maintenance,brightIndirect,low,18,27,slow
+schefflera,Schefflera (Umbrella Tree),Houseplants - Low Maintenance,brightIndirect,medium,18,24,moderate
+schefflera-dwarf,Dwarf Schefflera,Houseplants - Low Maintenance,brightIndirect,medium,18,27,moderate
+shangri-la-pothos,Shangri La Pothos,Houseplants - Low Maintenance,brightIndirect,medium,18,29,fast
+snake-plants,Snake Plants,Houseplants - Low Maintenance,brightIndirect,low,18,27,slow
+spathiphyllum-domino,Domino Peace Lily,Houseplants - Low Maintenance,brightIndirect,medium,18,27,moderate
+spider-plants,Spider Plants,Houseplants - Low Maintenance,brightIndirect,medium,18,24,fast
+yucca,Yucca,Houseplants - Low Maintenance,brightIndirect,low,18,24,moderate
+zz-plant,ZZ Plant,Houseplants - Low Maintenance,lowIndirect,low,18,24,slow
+zz-plant-raven,ZZ Plant Raven,Houseplants - Low Maintenance,lowIndirect,low,18,24,slow
+zz-plant-zenzi,ZZ Plant Zenzi,Houseplants - Low Maintenance,lowIndirect,low,18,27,slow
+alocasia-amazonica,Alocasia Amazonica,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+alocasia-black-velvet,Black Velvet Alocasia,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+alocasia-cuprea,Alocasia Cuprea,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+alocasia-dragon-scale,Dragon Scale Alocasia,Houseplants - Aroids,brightIndirect,high,18,28,moderate
+alocasia-frydek,Alocasia Frydek,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+alocasia-maharani,Alocasia Maharani,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+alocasia-polly,Alocasia Polly,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+alocasia-silver-dragon,Silver Dragon Alocasia,Houseplants - Aroids,brightIndirect,veryHigh,18,27,moderate
+alocasia-stingray,Alocasia Stingray,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+alocasia-zebrina,Alocasia Zebrina,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+alocasias,Alocasias,Houseplants - Aroids,brightIndirect,high,18,29,moderate
+anthurium-bird-nest,Bird's Nest Anthurium,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+anthurium-clarinervium,Velvet Cardboard Anthurium,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+anthurium-crystallinum,Anthurium Crystallinum,Houseplants - Aroids,brightIndirect,veryHigh,18,27,moderate
+anthurium-magnificum,Anthurium Magnificum,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+anthurium-veitchii,Anthurium Veitchii,Houseplants - Aroids,brightIndirect,veryHigh,18,27,moderate
+anthurium-vittarifolium,Strap Leaved Anthurium,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+anthurium-warocqueanum,Queen Anthurium,Houseplants - Aroids,brightIndirect,veryHigh,18,28,moderate
+anthuriums,Anthuriums,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+aroids,Aroids,Houseplants - Aroids,brightIndirect,high,18,27,fast
+arrowhead-plant,Arrowhead Plant,Houseplants - Aroids,mediumIndirect,medium,16,24,fast
+burle-marx-philodendron,Philodendron Burle Marx,Houseplants - Aroids,brightIndirect,medium,16,29,fast
+caladium,Caladium,Houseplants - Aroids,brightIndirect,medium,18,27,moderate
+colocasia,Colocasia / Taro,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+dieffenbachia,Dieffenbachia,Houseplants - Aroids,mediumIndirect,high,18,24,moderate
+dieffenbachia-compact,Compact Dumb Cane,Houseplants - Aroids,lowIndirect,medium,18,27,moderate
+epipremnum-pinnatum-albo,Epipremnum Pinnatum Albo,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+golden-pothos,Golden Pothos,Houseplants - Aroids,mediumIndirect,medium,18,29,fast
+marble-queen-pothos,Marble Queen Pothos,Houseplants - Aroids,brightIndirect,medium,18,29,fast
+monstera-adansonii,Monstera Adansonii,Houseplants - Aroids,brightIndirect,high,18,27,fast
+monstera-albo,Monstera Albo,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+monstera-aurea,Monstera Aurea,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+monstera-esqueleto,Monstera Esqueleto,Houseplants - Aroids,brightIndirect,high,18,29,fast
+monstera-lechleriana,Monstera Lechleriana,Houseplants - Aroids,brightIndirect,high,18,28,fast
+monstera-peru,Monstera Peru,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+monstera-siltepecana,Monstera Siltepecana,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+monstera-standleyana,Monstera Standleyana,Houseplants - Aroids,brightIndirect,medium,18,28,fast
+monstera-thai-constellation,Thai Constellation Monstera,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+neon-pothos,Neon Pothos,Houseplants - Aroids,brightIndirect,medium,18,29,fast
+philodendron-birkin,Philodendron Birkin,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+philodendron-brandtianum,Silver Leaf Philodendron,Houseplants - Aroids,brightIndirect,high,16,27,fast
+philodendron-florida-ghost,Philodendron Florida Ghost,Houseplants - Aroids,brightIndirect,high,18,29,moderate
+philodendron-gloriosum,Philodendron Gloriosum,Houseplants - Aroids,brightIndirect,high,18,29,fast
+philodendron-heartleaf,Philodendron Heartleaf,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+philodendron-jose-buono,Philodendron Jose Buono,Houseplants - Aroids,brightIndirect,medium,18,27,moderate
+philodendron-mamei,Philodendron Mamei,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+philodendron-melanochrysum,Philodendron Melanochrysum,Houseplants - Aroids,brightIndirect,high,18,27,fast
+philodendron-micans,Philodendron Micans,Houseplants - Aroids,brightIndirect,high,18,27,fast
+philodendron-pink-princess,Philodendron Pink Princess,Houseplants - Aroids,brightIndirect,high,18,27,fast
+philodendron-plowmanii,Philodendron Plowmanii,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+philodendron-prince-of-orange,Prince of Orange,Houseplants - Aroids,brightIndirect,medium,18,27,moderate
+philodendron-red-moon,Philodendron Red Moon,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+philodendron-ring-of-fire,Ring of Fire Philodendron,Houseplants - Aroids,brightIndirect,medium,18,27,moderate
+philodendron-selloum,Tree Philodendron,Houseplants - Aroids,brightIndirect,medium,18,27,moderate
+philodendron-silver,Silver Philodendron,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+philodendron-verrucosum,Philodendron Verrucosum,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+philodendron-white-knight,White Variegated Philodendron,Houseplants - Aroids,brightIndirect,medium,18,27,moderate
+philodendron-white-princess,White Princess Philodendron,Houseplants - Aroids,brightIndirect,high,18,27,moderate
+philodendron-xanadu,Philodendron Xanadu,Houseplants - Aroids,brightIndirect,medium,18,27,moderate
+rhaphidophora-tetrasperma,Mini Monstera,Houseplants - Aroids,brightIndirect,medium,18,27,moderate
+swiss-cheese-plant,Swiss Cheese Plant,Houseplants - Aroids,brightIndirect,high,18,29,fast
+syngonium-albo,Syngonium Albo,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+syngonium-pink,Pink Syngonium,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+syngonium-white,White Butterfly,Houseplants - Aroids,brightIndirect,medium,18,27,fast
+trailing-aroids,Trailing Aroids,Houseplants - Aroids,mediumIndirect,high,18,29,fast
+xanthosoma,Xanthosoma,Houseplants - Aroids,brightIndirect,high,18,29,moderate
+asparagus-setaceus,Asparagus Fern,Houseplants - Ferns,brightIndirect,medium,18,27,moderate
+birds-nest-fern,Bird's Nest Fern,Houseplants - Ferns,brightIndirect,high,18,27,moderate
+blechnum,Dwarf Tree Fern,Houseplants - Ferns,brightIndirect,high,18,27,moderate
+boston-ferns,Boston Ferns,Houseplants - Ferns,mediumIndirect,high,16,24,moderate
+button-fern,Button Fern,Houseplants - Ferns,brightIndirect,high,18,24,moderate
+ferns,Ferns,Houseplants - Ferns,brightIndirect,high,18,24,moderate
+maidenhair-ferns,Maidenhair Ferns,Houseplants - Ferns,brightIndirect,veryHigh,16,24,moderate
+microsorum-diversifolium,Kangaroo Paw Fern,Houseplants - Ferns,brightIndirect,medium,18,27,moderate
+microsorum-musifolium,Crocodile Fern,Houseplants - Ferns,brightIndirect,high,18,27,moderate
+nephrolepis-cordifolia,Lemon Button Fern,Houseplants - Ferns,brightIndirect,high,18,27,moderate
+phlebodium,Blue Star Fern,Houseplants - Ferns,brightIndirect,high,18,27,moderate
+pteris,Brake Fern,Houseplants - Ferns,brightIndirect,high,18,27,moderate
+rabbits-foot-fern,Rabbit's Foot Fern,Houseplants - Ferns,brightIndirect,high,18,24,moderate
+staghorn-fern,Staghorn Fern,Houseplants - Ferns,brightIndirect,high,18,27,moderate
+areca-palm,Areca Palm,Houseplants - Palms,brightIndirect,high,18,24,slow
+bamboo-palm,Bamboo Palm,Houseplants - Palms,lowIndirect,medium,18,27,slow
+chamaedorea-radicalis,Radicalis Palm,Houseplants - Palms,brightIndirect,medium,18,27,slow
+cycas-revoluta,Sago Palm,Houseplants - Palms,brightIndirect,medium,15,27,slow
+european-fan-palm,European Fan Palm,Houseplants - Palms,brightIndirect,medium,10,27,slow
+kentia-palm,Kentia Palm,Houseplants - Palms,lowIndirect,medium,18,24,slow
+lady-palm,Lady Palm,Houseplants - Palms,lowIndirect,medium,18,24,slow
+majesty-palm,Majesty Palm,Houseplants - Palms,brightIndirect,high,18,27,moderate
+palms,Palms,Houseplants - Palms,brightIndirect,medium,16,27,slow
+parlor-palm,Parlor Palm,Houseplants - Palms,lowIndirect,medium,18,27,slow
+phoenix-roebelenii,Pygmy Date Palm,Houseplants - Palms,brightIndirect,medium,18,27,slow
+ponytail-palm,Ponytail Palm,Houseplants - Palms,brightIndirect,low,18,24,slow
+adenium,Adenium,Houseplants - Succulents,strongDirect,low,10,38,slow
+aeonium,Aeonium,Houseplants - Succulents,brightIndirect,low,15,27,slow
+agave,Agave,Houseplants - Succulents,strongDirect,low,10,38,slow
+aloe-vera,Aloe Vera,Houseplants - Succulents,strongDirect,low,13,27,slow
+aloes,Aloes,Houseplants - Succulents,strongDirect,low,13,27,slow
+bears-paw,Bear's Paw,Houseplants - Succulents,brightIndirect,low,10,27,slow
+burros-tail,Burro's Tail,Houseplants - Succulents,brightIndirect,low,18,24,moderate
+crassula-ovata-minor,Dwarf Jade,Houseplants - Succulents,brightIndirect,low,18,27,slow
+crassulas,Crassulas,Houseplants - Succulents,strongDirect,low,18,24,slow
+echeveria,Echeveria,Houseplants - Succulents,strongDirect,low,18,27,slow
+euphorbia-tirucalli,Pencil Cactus,Houseplants - Succulents,strongDirect,low,10,35,slow
+euphorbia-trigona,African Milk Tree,Houseplants - Succulents,brightIndirect,low,18,27,slow
+euphorbias,Euphorbias,Houseplants - Succulents,strongDirect,low,18,27,slow
+gasteria,Gasteria,Houseplants - Succulents,brightIndirect,low,16,27,slow
+graptopetalum,Graptopetalum,Houseplants - Succulents,brightIndirect,low,15,27,slow
+graptoveria,Graptoveria,Houseplants - Succulents,brightIndirect,low,10,30,slow
+haworthia,Haworthia,Houseplants - Succulents,brightIndirect,medium,16,27,slow
+jade-plant,Jade Plant,Houseplants - Succulents,strongDirect,low,18,24,slow
+kalanchoe-luciae,Paddle Plant,Houseplants - Succulents,brightIndirect,low,18,27,moderate
+lithops,Lithops,Houseplants - Succulents,strongDirect,low,18,27,slow
+pachyphytum,Pachyphytum,Houseplants - Succulents,brightIndirect,low,5,30,slow
+portulacaria-afra,Elephant Bush,Houseplants - Succulents,brightIndirect,low,18,27,slow
+sedum,Sedum,Houseplants - Succulents,brightIndirect,low,15,27,moderate
+sempervivum,Sempervivum,Houseplants - Succulents,brightIndirect,low,-10,27,slow
+senecio,Senecio,Houseplants - Succulents,brightIndirect,low,15,27,slow
+split-rock,Split Rock,Houseplants - Succulents,strongDirect,low,18,27,slow
+string-of-bananas,String of Bananas,Houseplants - Succulents,brightIndirect,low,21,27,slow
+string-of-dolphins,String of Dolphins,Houseplants - Succulents,brightIndirect,low,21,27,slow
+string-of-hearts,String of Hearts,Houseplants - Succulents,brightIndirect,low,18,27,moderate
+string-of-needles,String of Needles,Houseplants - Succulents,brightIndirect,low,15,27,moderate
+string-of-pearls,String of Pearls,Houseplants - Succulents,brightIndirect,low,21,27,slow
+string-of-rubies,String of Rubies,Houseplants - Succulents,brightIndirect,low,10,27,slow
+string-of-turtles,String of Turtles,Houseplants - Succulents,brightIndirect,high,18,24,moderate
+succulent-aloe-v-black,Black Gem Aloe,Houseplants - Succulents,strongDirect,low,16,29,slow
+succulent-echeveria-lola,Echeveria Lola,Houseplants - Succulents,strongDirect,low,16,29,slow
+succulent-echeveria-perle,Echeveria Perle von Nürnberg,Houseplants - Succulents,strongDirect,low,16,29,slow
+succulent-haworthia-cooperi,Haworthia Cooperi,Houseplants - Succulents,brightIndirect,low,16,29,slow
+succulents,Succulents,Houseplants - Succulents,strongDirect,low,18,27,slow
+barrel-cactus,Barrel Cactus,Houseplants - Cacti,strongDirect,low,15,30,slow
+cacti,Cacti,Houseplants - Cacti,strongDirect,low,18,32,slow
+christmas-cactus,Christmas Cactus,Houseplants - Cacti,brightIndirect,medium,18,24,slow
+easter-cactus,Easter Cactus,Houseplants - Cacti,brightIndirect,medium,18,24,slow
+echinopsis,Easter Lily Cactus,Houseplants - Cacti,strongDirect,low,18,27,slow
+epiphyllum,Orchid Cactus,Houseplants - Cacti,brightIndirect,medium,18,27,slow
+forest-cacti,Forest Cacti,Houseplants - Cacti,brightIndirect,high,18,24,slow
+gymnocalycium,Chin Cactus,Houseplants - Cacti,brightIndirect,low,18,27,slow
+mammillaria,Pincushion Cactus,Houseplants - Cacti,strongDirect,low,18,27,slow
+old-lady-cactus,Old Lady Cactus,Houseplants - Cacti,strongDirect,low,15,27,slow
+opuntia-microdasys,Bunny Ears Cactus,Houseplants - Cacti,strongDirect,low,18,27,slow
+parodia,Ball Cactus,Houseplants - Cacti,brightIndirect,low,18,27,slow
+prickly-pear,Prickly Pear,Houseplants - Cacti,strongDirect,low,15,30,slow
+rat-tail-cactus,Rat Tail Cactus,Houseplants - Cacti,brightIndirect,medium,18,27,slow
+rhipsalis,Rhipsalis,Houseplants - Cacti,brightIndirect,medium,18,27,slow
+saguaro,Saguaro Cactus,Houseplants - Cacti,strongDirect,low,5,45,slow
+star-cactus,Star Cactus,Houseplants - Cacti,strongDirect,low,15,27,slow
+thanksgiving-cactus,Thanksgiving Cactus,Houseplants - Cacti,brightIndirect,medium,18,24,moderate
+african-violets,African Violets,Houseplants - Flowering,mediumIndirect,high,18,24,moderate
+anthurium-flamingo,Flamingo Flower,Houseplants - Flowering,brightIndirect,high,18,28,moderate
+begonia-angel-wing,Angel Wing Begonia,Houseplants - Flowering,brightIndirect,medium,18,27,moderate
+begonia-ferox,Begonia Ferox,Houseplants - Flowering,brightIndirect,high,15,27,moderate
+begonia-maculata,Polka Dot Begonia,Houseplants - Flowering,brightIndirect,medium,18,27,moderate
+begonia-rex,Rex Begonia,Houseplants - Flowering,brightIndirect,high,16,27,moderate
+bromeliad-aechmea,Aechmea Bromeliads,Houseplants - Flowering,brightIndirect,high,16,24,moderate
+bromeliad-guzmania,Guzmania Bromeliads,Houseplants - Flowering,brightIndirect,high,16,24,moderate
+bromeliad-neoregelia,Neoregelia Bromeliad,Houseplants - Flowering,brightIndirect,high,10,28,slow
+bromeliads,Bromeliads,Houseplants - Flowering,brightIndirect,high,16,24,moderate
+clivia,Clivia,Houseplants - Flowering,brightIndirect,medium,15,24,moderate
+coffee-plant,Coffee Plant,Houseplants - Flowering,brightIndirect,high,18,27,moderate
+crown-of-thorns,Crown of Thorns,Houseplants - Flowering,strongDirect,low,18,27,moderate
+cyclamen,Cyclamen,Houseplants - Flowering,brightIndirect,medium,10,20,moderate
+cymbidium,Cymbidium,Houseplants - Flowering,brightIndirect,medium,10,27,slow
+gardenia,Gardenia,Houseplants - Flowering,brightIndirect,high,18,24,moderate
+gerbera-daisy,Gerbera Daisy,Houseplants - Flowering,brightIndirect,medium,6,29,moderate
+gloxinia,Gloxinia,Houseplants - Flowering,brightIndirect,high,18,24,moderate
+goldfish-plant,Goldfish Plant,Houseplants - Flowering,brightIndirect,medium,18,27,moderate
+hibiscus-tropical,Tropical Hibiscus,Houseplants - Flowering,strongDirect,medium,18,27,moderate
+hoya-carnosa,Hoya Carnosa,Houseplants - Flowering,brightIndirect,medium,16,27,fast
+hoya-kerrii,Hoya Kerrii,Houseplants - Flowering,brightIndirect,medium,16,27,fast
+hoyas,Hoyas,Houseplants - Flowering,brightIndirect,medium,16,27,fast
+ixora,Ixora,Houseplants - Flowering,brightIndirect,medium,15,35,moderate
+jasmine,Jasmine,Houseplants - Flowering,brightIndirect,high,18,27,moderate
+kalanchoe,Kalanchoe,Houseplants - Flowering,brightIndirect,low,16,24,moderate
+lipstick-plant,Lipstick Plant,Houseplants - Flowering,brightIndirect,medium,18,27,fast
+mandevilla,Mandevilla,Houseplants - Flowering,strongDirect,medium,18,27,moderate
+medinilla,Medinilla,Houseplants - Flowering,brightIndirect,high,18,27,moderate
+paphiopedilum,Slipper Orchid,Houseplants - Flowering,mediumIndirect,high,13,27,slow
+peace-lilies,Peace Lilies,Houseplants - Flowering,mediumIndirect,high,18,27,moderate
+phalaenopsis-orchids,Phalaenopsis Orchids,Houseplants - Flowering,brightIndirect,high,18,27,moderate
+poinsettia,Poinsettia,Houseplants - Flowering,brightIndirect,medium,18,24,moderate
+stephanotis,Stephanotis,Houseplants - Flowering,brightIndirect,high,15,27,moderate
+streptocarpus,Cape Primrose,Houseplants - Flowering,brightIndirect,medium,18,27,moderate
+tuberous-begonias,Tuberous Begonias,Houseplants - Flowering,mediumIndirect,high,18,24,moderate
+zebra-plant-aphelandra,Zebra Plant,Houseplants - Flowering,brightIndirect,high,18,27,moderate
+calathea-freddie,Calathea Freddie,Houseplants - Prayer Plants,lowIndirect,high,16,27,moderate
+calathea-makoyana,Calathea Makoyana,Houseplants - Prayer Plants,brightIndirect,high,18,27,moderate
+calathea-medallion,Calathea Medallion,Houseplants - Prayer Plants,mediumIndirect,veryHigh,18,24,moderate
+calathea-musaica,Calathea Musaica,Houseplants - Prayer Plants,brightIndirect,high,18,27,moderate
+calathea-orbifolia,Calathea Orbifolia,Houseplants - Prayer Plants,mediumIndirect,veryHigh,18,24,moderate
+calathea-ornata,Pin-stripe Calathea,Houseplants - Prayer Plants,mediumIndirect,veryHigh,18,27,moderate
+calathea-rattlesnake,Calathea Rattlesnake,Houseplants - Prayer Plants,mediumIndirect,veryHigh,18,24,moderate
+calathea-roseopicta,Calathea Roseopicta,Houseplants - Prayer Plants,mediumIndirect,high,18,27,moderate
+calathea-vittata,Calathea Vittata,Houseplants - Prayer Plants,mediumIndirect,high,18,27,moderate
+calathea-white-fusion,Calathea White Fusion,Houseplants - Prayer Plants,brightIndirect,veryHigh,18,27,moderate
+calathea-white-star,Calathea White Star,Houseplants - Prayer Plants,brightIndirect,veryHigh,18,27,moderate
+calathea-zebrina,Zebra Calathea,Houseplants - Prayer Plants,brightIndirect,high,18,27,moderate
+ctenanthe,Ctenanthe,Houseplants - Prayer Plants,brightIndirect,high,18,27,moderate
+maranta-prayer-plant,Maranta Prayer Plant,Houseplants - Prayer Plants,mediumIndirect,veryHigh,18,24,moderate
+prayer-plants,Prayer Plants,Houseplants - Prayer Plants,mediumIndirect,veryHigh,18,24,moderate
+stromanthe,Stromanthe,Houseplants - Prayer Plants,brightIndirect,high,18,27,moderate
+babys-tears,Baby's Tears,Houseplants - Vines & Trailing,brightIndirect,high,10,24,fast
+cissus-discolor,Rex Begonia Vine,Houseplants - Vines & Trailing,brightIndirect,high,18,28,fast
+dischidia,Dischidia,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+english-ivy,English Ivy,Houseplants - Vines & Trailing,brightIndirect,medium,10,27,moderate
+grape-ivy,Grape Ivy,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+hoya-australis,Hoya Australis,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+hoya-bella,Hoya Bella,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+hoya-callistophylla,Hoya Callistophylla,Houseplants - Vines & Trailing,brightIndirect,medium,15,29,fast
+hoya-compacta,Hoya Compacta,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+hoya-cumingiana,Hoya Cumingiana,Houseplants - Vines & Trailing,brightIndirect,medium,15,29,fast
+hoya-curtisii,Hoya Curtisii,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+hoya-krimson-queen,Hoya Krimson Queen,Houseplants - Vines & Trailing,brightIndirect,medium,16,27,fast
+hoya-linearis,Hoya Linearis,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+hoya-mathilde,Hoya Mathilde,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+hoya-obovata,Hoya Obovata,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+hoya-pubicalyx,Hoya Pubicalyx,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+hoya-wayetii,Hoya Wayetii,Houseplants - Vines & Trailing,brightIndirect,medium,15,28,fast
+philodendron-brasil,Philodendron Brasil,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+purple-passion-plant,Purple Passion Plant,Houseplants - Vines & Trailing,brightIndirect,medium,16,27,fast
+scindapsus,Scindapsus,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+scindapsus-pictus,Satin Pothos,Houseplants - Vines & Trailing,brightIndirect,medium,18,29,fast
+swedish-ivy,Swedish Ivy,Houseplants - Vines & Trailing,brightIndirect,medium,15,27,fast
+tradescantia,Tradescantia,Houseplants - Vines & Trailing,brightIndirect,medium,18,24,fast
+tradescantia-nanouk,Tradescantia Nanouk,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+tradescantia-purple-heart,Purple Heart,Houseplants - Vines & Trailing,brightIndirect,medium,18,27,fast
+vines-trailing,Vines & Trailing Plants,Houseplants - Vines & Trailing,brightIndirect,medium,16,27,fast
+ficus-altissima,Ficus Altissima,Houseplants - Ficus & Fig,brightIndirect,medium,16,30,moderate
+ficus-audrey,Ficus Audrey,Houseplants - Ficus & Fig,brightIndirect,medium,15,30,moderate
+ficus-benjamina,Weeping Fig,Houseplants - Ficus & Fig,brightIndirect,medium,18,27,moderate
+ficus-elastica-tineke,Ficus Tineke,Houseplants - Ficus & Fig,brightIndirect,medium,15,30,moderate
+ficus-microcarpa,Chinese Banyan,Houseplants - Ficus & Fig,brightIndirect,high,18,27,moderate
+fiddle-leaf-fig,Fiddle-Leaf Fig,Houseplants - Ficus & Fig,brightIndirect,high,18,24,moderate
+rubber-plant,Rubber Plant,Houseplants - Ficus & Fig,brightIndirect,high,18,27,moderate
+rubber-plant-burgundy,Burgundy Rubber Plant,Houseplants - Ficus & Fig,brightIndirect,medium,18,27,moderate
+rubber-plant-ruby,Ruby Rubber Plant,Houseplants - Ficus & Fig,brightIndirect,medium,16,27,moderate
+bird-of-paradise,Bird of Paradise,Houseplants - Specialty,brightIndirect,medium,18,27,moderate
+bird-of-paradise-white,White Bird of Paradise,Houseplants - Specialty,brightIndirect,medium,10,30,moderate
+bonsai,Bonsai,Houseplants - Specialty,brightIndirect,high,15,27,moderate
+coleus,Coleus,Houseplants - Specialty,brightIndirect,high,18,24,fast
+cordyline,Cordyline,Houseplants - Specialty,brightIndirect,medium,10,30,moderate
+corpse-flower,Corpse Flower,Houseplants - Specialty,brightIndirect,veryHigh,20,30,moderate
+croton,Croton,Houseplants - Specialty,brightIndirect,high,16,27,moderate
+croton-mammy,Croton Mammy,Houseplants - Specialty,brightIndirect,high,18,27,moderate
+cycads,Cycads,Houseplants - Specialty,brightIndirect,high,18,27,slow
+fatsia,Fatsia,Houseplants - Specialty,brightIndirect,high,15,24,moderate
+geogenanthus,Geogenanthus,Houseplants - Specialty,mediumIndirect,high,18,27,moderate
+heliconia,Heliconia,Houseplants - Specialty,brightIndirect,veryHigh,18,35,moderate
+lemon-cypress,Lemon Cypress,Houseplants - Specialty,strongDirect,medium,16,24,moderate
+lucky-bamboo,Lucky Bamboo,Houseplants - Specialty,brightIndirect,high,18,24,slow
+money-tree,Money Tree,Houseplants - Specialty,brightIndirect,high,18,24,moderate
+nerve-plant,Nerve Plant,Houseplants - Specialty,mediumIndirect,veryHigh,18,24,moderate
+norfolk-island-pine,Norfolk Island Pine,Houseplants - Specialty,brightIndirect,high,16,24,moderate
+oxalis,Oxalis (Shamrock Plant),Houseplants - Specialty,brightIndirect,medium,16,24,moderate
+oxalis-triangularis,Purple Shamrock,Houseplants - Specialty,brightIndirect,medium,18,27,moderate
+peperomia,Peperomia,Houseplants - Specialty,mediumIndirect,medium,18,24,moderate
+peperomia-caperata,Emerald Ripple,Houseplants - Specialty,brightIndirect,medium,18,27,moderate
+peperomia-obtusifolia,Baby Rubber Plant,Houseplants - Specialty,brightIndirect,medium,18,27,moderate
+peperomia-rosso,Peperomia Rosso,Houseplants - Specialty,brightIndirect,medium,18,27,moderate
+peperomia-watermelon,Peperomia Watermelon,Houseplants - Specialty,mediumIndirect,medium,18,24,moderate
+pilea,Pilea,Houseplants - Specialty,mediumIndirect,medium,18,24,fast
+pilea-chinese-money-plant,Chinese Money Plant,Houseplants - Specialty,mediumIndirect,medium,18,24,fast
+pilea-involucrata,Friendship Plant,Houseplants - Specialty,brightIndirect,high,18,27,fast
+podocarpus,Buddhist Pine,Houseplants - Specialty,brightIndirect,medium,15,24,slow
+polka-dot-plant,Polka Dot Plant,Houseplants - Specialty,brightIndirect,high,18,27,moderate
+welwitschia,Welwitschia,Houseplants - Specialty,strongDirect,low,5,45,slow
