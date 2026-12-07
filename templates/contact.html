@@ -1,21 +1,27 @@
 {% extends "base.html" %}
-{% block title %}Contact | Akshaya AI Plant Shop{% endblock %}
+{% block title %}Kontak | Smart Plant Nursery{% endblock %}
 {% block content %}
-<section class="page-hero small"><div class="container"><span class="eyebrow">Contact Us</span><h1>Get in touch</h1><p>Contact our demo nursery team for orders, delivery and care support.</p></div></section>
+<section class="page-hero small">
+    <div class="container">
+        <span class="eyebrow">Hubungi Kami</span>
+        <h1>Tetap terhubung dengan kami</h1>
+        <p>Hubungi tim nursery kami untuk pertanyaan pesanan, pengiriman, maupun konsultasi perawatan tanaman.</p>
+    </div>
+</section>
 <section class="container section checkout-grid">
     <form class="card-panel" method="post">
-        <h2>Send Message</h2>
-        <label>Name<input name="name" required></label>
-        <label>Email<input type="email" name="email" required></label>
-        <label>Message<textarea name="message" required></textarea></label>
-        <button class="btn primary" type="submit">Send Message</button>
+        <h2>Kirim Pesan</h2>
+        <label>Nama<input name="name" required placeholder="Masukkan nama Anda"></label>
+        <label>Email<input type="email" name="email" required placeholder="nama@contoh.com"></label>
+        <label>Pesan<textarea name="message" required placeholder="Tuliskan pertanyaan atau masukan Anda di sini"></textarea></label>
+        <button class="btn primary full" type="submit">Kirim Pesan</button>
     </form>
     <div class="card-panel contact-card">
-        <h2>Nursery Details</h2>
+        <h2>Informasi Nursery</h2>
         <p><strong>Email:</strong> support@akshayaplants.demo</p>
-        <p><strong>Phone:</strong> +91 98765 43210</p>
-        <p><strong>Address:</strong> Green Garden Road, Bengaluru, India</p>
-        <p><strong>Timing:</strong> Monday to Saturday, 9 AM to 7 PM</p>
+        <p><strong>Telepon:</strong> +91 98765 43210</p>
+        <p><strong>Alamat:</strong> Green Garden Road, Bengaluru, India</p>
+        <p><strong>Jam Operasional:</strong> Senin sampai Sabtu, 09.00 – 19.00</p>
     </div>
 </section>
 {% endblock %}

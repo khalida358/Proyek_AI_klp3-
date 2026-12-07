@@ -1,33 +1,103 @@
 {% extends "base.html" %}
-{% block title %}Admin Dashboard | Akshaya AI Plant Shop{% endblock %}
+{% block title %}Dasbor Admin | Smart Plant Nursery{% endblock %}
 {% block content %}
-<section class="page-hero small"><div class="container row-between"><div><span class="eyebrow">Admin</span><h1>Dashboard</h1></div><a class="btn secondary" href="{{ url_for('admin_logout') }}">Logout</a></div></section>
+<section class="page-hero small">
+    <div class="container row-between">
+        <div>
+            <span class="eyebrow">Panel Pengelola</span>
+            <h1>Dasbor Admin</h1>
+            <p>Pantau ringkasan inventaris tanaman, riwayat pesanan terbaru, dan permintaan tanaman khusus.</p>
+        </div>
+        <a class="btn secondary" href="{{ url_for('admin_logout') }}">Keluar</a>
+    </div>
+</section>
 <section class="container section">
     <div class="admin-cards">
-        <div class="card-panel"><strong>{{ plants|length }}</strong><span>Total Plants</span></div>
-        <div class="card-panel"><strong>{{ orders|length }}</strong><span>Recent Orders</span></div>
-        <div class="card-panel"><strong>{{ requests|length }}</strong><span>Plant Requests</span></div>
+        <div class="card-panel"><strong>{{ plants|length }}</strong><span>Total Tanaman</span></div>
+        <div class="card-panel"><strong>{{ orders|length }}</strong><span>Pesanan Terbaru</span></div>
+        <div class="card-panel"><strong>{{ requests|length }}</strong><span>Permintaan Tanaman</span></div>
     </div>
-    <div class="row-between section-title"><h2>Plant Inventory</h2><a class="btn primary" href="{{ url_for('admin_plant_new') }}">Add New Plant</a></div>
+    <div class="row-between section-title">
+        <h2>Inventaris Tanaman</h2>
+        <div class="admin-toolbar">
+            <input type="search" id="adminPlantSearch" placeholder="Cari nama atau kategori tanaman..." aria-label="Cari inventaris tanaman">
+            <a class="btn primary" href="{{ url_for('admin_plant_new') }}">+ Tambah Tanaman Baru</a>
+        </div>
+    </div>
     <div class="table-wrap">
         <table>
-            <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
-            <tbody>
+            <thead>
+                <tr>
+                    <th>Nama Tanaman</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="adminPlantRows">
                 {% for p in plants %}
-                <tr><td>{{ p.image_emoji }} {{ p.name }}</td><td>{{ p.category }}</td><td>₹{{ p.price }}</td><td>{{ p.stock }}</td><td><a href="{{ url_for('admin_plant_edit', id=p.id) }}">Edit</a><form method="post" action="{{ url_for('admin_plant_delete', id=p.id) }}" class="inline" onsubmit="return confirm('Delete this plant?')"><button>Delete</button></form></td></tr>
+                <tr data-search="{{ (p.name ~ ' ' ~ p.category)|lower }}">
+                    <td>
+                        <div class="admin-plant-cell">
+                            {% if p.image_url %}
+                            <img class="admin-thumb" src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy">
+                            {% else %}
+                            <span class="admin-thumb-emoji">{{ p.image_emoji }}</span>
+                            {% endif %}
+                            <strong>{{ p.name }}</strong>
+                        </div>
+                    </td>
+                    <td><span class="table-badge">{{ p.category }}</span></td>
+                    <td>{{ p.price|rupiah }}</td>
+                    <td>{{ p.stock }} unit</td>
+                    <td>
+                        <a href="{{ url_for('admin_plant_edit', id=p.id) }}">Ubah</a>
+                        <form method="post" action="{{ url_for('admin_plant_delete', id=p.id) }}" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus tanaman ini?')">
+                            <button type="submit">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
     <div class="dashboard-grid">
         <div class="card-panel">
-            <h2>Recent Orders</h2>
-            {% for o in orders %}<p><strong>{{ o.order_no }}</strong> - {{ o.customer_name }} - ₹{{ o.total }} - {{ o.payment_status }}</p>{% else %}<p>No orders yet.</p>{% endfor %}
+            <h2>Pesanan Terbaru</h2>
+            {% for o in orders %}
+            <div class="activity-item">
+                <strong>{{ o.order_no }}</strong> — {{ o.customer_name }}
+                <span>{{ o.total|rupiah }} • {{ o.payment_status }}</span>
+            </div>
+            {% else %}
+            <p class="muted">Belum ada pesanan.</p>
+            {% endfor %}
         </div>
         <div class="card-panel">
-            <h2>Plant Requests</h2>
-            {% for r in requests %}<p><strong>{{ r.plant_name }}</strong> requested by {{ r.name }} - {{ r.phone }}</p>{% else %}<p>No plant requests yet.</p>{% endfor %}
+            <h2>Permintaan Tanaman</h2>
+            {% for r in requests %}
+            <div class="activity-item">
+                <strong>{{ r.plant_name }}</strong>
+                <span>Diminta oleh {{ r.name }} ({{ r.phone }})</span>
+            </div>
+            {% else %}
+            <p class="muted">Belum ada permintaan tanaman.</p>
+            {% endfor %}
         </div>
     </div>
 </section>
+{% endblock %}
+{% block scripts %}
+<script>
+const adminSearch = document.getElementById('adminPlantSearch');
+if(adminSearch){
+    adminSearch.addEventListener('input', function(){
+        const q = this.value.trim().toLowerCase();
+        document.querySelectorAll('#adminPlantRows tr').forEach(row => {
+            row.style.display = !q || (row.dataset.search || '').includes(q) ? '' : 'none';
+        });
+    });
+}
+</script>
 {% endblock %}

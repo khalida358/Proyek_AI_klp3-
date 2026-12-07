@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Akshaya AI Plant Shop{% endblock %}</title>
+    <title>{% block title %}Smart Plant Nursery | Akshaya AI Plant Shop{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,19 +12,26 @@
 <body>
     <header class="site-header">
         <nav class="navbar container">
-            <a class="brand" href="{{ url_for('home') }}"><span class="brand-icon">🌿</span><span>Akshaya AI Plant Shop</span></a>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-icon">🌿</span>
+                <span class="brand-text">
+                    <strong>Smart Plant Nursery</strong>
+                    <small>Akshaya AI Plant Shop</small>
+                </span>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi">☰</button>
             <div class="nav-links" id="navLinks">
-                <a href="{{ url_for('home') }}">Home</a>
-                <a href="{{ url_for('plants') }}">Plants</a>
-                <a href="{{ url_for('care_tips') }}">Care Tips</a>
-                <a href="{{ url_for('disease') }}">Disease Check</a>
-                <a href="{{ url_for('request_plant') }}">Request Plant</a>
-                <a href="{{ url_for('contact') }}">Contact</a>
-                <a class="cart-link" href="{{ url_for('cart') }}">Cart <span id="cartCount">0</span></a>
+                <a class="{{ 'active' if request.endpoint == 'home' }}" href="{{ url_for('home') }}">Beranda</a>
+                <a class="{{ 'active' if request.endpoint in ('plants', 'plant_details') }}" href="{{ url_for('plants') }}">Katalog</a>
+                <a class="{{ 'active' if request.endpoint == 'care_tips' }}" href="{{ url_for('care_tips') }}">Tips Perawatan</a>
+                <a class="{{ 'active' if request.endpoint == 'disease' }}" href="{{ url_for('disease') }}">Cek Penyakit</a>
+                <a class="{{ 'active' if request.endpoint == 'reminders' }}" href="{{ url_for('reminders') }}">Pengingat</a>
+                <a class="{{ 'active' if request.endpoint == 'request_plant' }}" href="{{ url_for('request_plant') }}">Minta Tanaman</a>
+                <a class="{{ 'active' if request.endpoint == 'contact' }}" href="{{ url_for('contact') }}">Kontak</a>
+                <a class="cart-link {{ 'active' if request.endpoint in ('cart', 'checkout') }}" href="{{ url_for('cart') }}">Keranjang <span id="cartCount">0</span></a>
                 {% if session.get('admin_logged_in') %}
-                    <a class="admin-top-btn" href="{{ url_for('admin') }}">Admin Dashboard</a>
-                    <a class="logout-top-btn" href="{{ url_for('admin_logout') }}">Logout</a>
+                    <a class="admin-top-btn" href="{{ url_for('admin') }}">Dasbor Admin</a>
+                    <a class="logout-top-btn" href="{{ url_for('admin_logout') }}">Keluar</a>
                 {% else %}
                     <a class="admin-top-btn" href="{{ url_for('admin_login') }}">Admin</a>
                 {% endif %}
@@ -47,26 +54,32 @@
 
     <footer class="site-footer">
         <div class="container footer-grid">
-            <div>
-                <h3>Akshaya AI Plant Shop</h3>
-                <p>A smart final-year project for buying plants, getting AI care guidance, voice assistant support and disease-care suggestions.</p>
+            <div class="footer-brand">
+                <h3>🌿 Smart Plant Nursery</h3>
+                <p>Platform toko tanaman cerdas berbasis AI untuk memilih tanaman hias, memperoleh panduan perawatan, dukungan asisten suara Bahasa Indonesia, dan pemeriksaan kesehatan daun.</p>
             </div>
             <div>
-                <h4>Quick Links</h4>
-                <a href="{{ url_for('plants') }}">Shop Plants</a>
-                <a href="{{ url_for('care_tips') }}">Plant Care</a>
-                <a href="{{ url_for('disease') }}">Disease Check</a>
+                <h4>Tautan Cepat</h4>
+                <a href="{{ url_for('plants') }}">Katalog Tanaman</a>
+                <a href="{{ url_for('care_tips') }}">Tips Perawatan</a>
+                <a href="{{ url_for('disease') }}">Cek Penyakit Daun</a>
+                <a href="{{ url_for('reminders') }}">Pengingat Penyiraman</a>
+                <a href="{{ url_for('request_plant') }}">Minta Tanaman</a>
             </div>
             <div>
-                <h4>Contact</h4>
+                <h4>Kontak</h4>
                 <p>Email: support@akshayaplants.demo</p>
-                <p>Phone: +91 98765 43210</p>
+                <p>Telepon: +91 98765 43210</p>
+                <a href="{{ url_for('contact') }}">Kirim Pesan →</a>
             </div>
+        </div>
+        <div class="container footer-bottom">
+            <small>© Smart Plant Nursery — Akshaya AI Plant Shop. Semua harga ditampilkan dalam Rupiah (Rp).</small>
         </div>
     </footer>
 
     <section class="chat-widget" id="chatWidget">
-        <button class="chat-toggle" id="chatToggle" aria-label="Open AI Plant Assistant">
+        <button class="chat-toggle" id="chatToggle" aria-label="Buka Asisten Tanaman AI" title="Buka Asisten Tanaman AI">
             <span>💬</span>
             <small>AI</small>
         </button>
@@ -75,31 +88,31 @@
                 <div class="chat-title-wrap">
                     <span class="chat-avatar">🌿</span>
                     <div>
-                        <strong>AI Plant Assistant</strong>
-                        <small id="chatStatus">Online • plant care, shopping and disease help</small>
+                        <strong>Asisten Tanaman AI</strong>
+                        <small id="chatStatus">Online • perawatan, belanja &amp; cek penyakit</small>
                     </div>
                 </div>
                 <div class="chat-actions">
-                    <button type="button" id="soundBtn" title="Voice reply on/off" aria-label="Toggle voice reply">🔊</button>
-                    <button type="button" id="clearChat" title="Clear chat" aria-label="Clear chat">↻</button>
-                    <button type="button" id="closeChat" aria-label="Close chat">×</button>
+                    <button type="button" id="soundBtn" title="Aktifkan/matikan balasan suara" aria-label="Aktifkan atau matikan suara">🔊</button>
+                    <button type="button" id="clearChat" title="Bersihkan percakapan" aria-label="Bersihkan percakapan">↻</button>
+                    <button type="button" id="closeChat" title="Tutup jendela asisten" aria-label="Tutup asisten">×</button>
                 </div>
             </div>
             <div class="chat-messages" id="chatMessages">
                 <div class="bot-msg rich-msg">
-                    <strong>Hello! I am your smart plant assistant.</strong>
-                    <span>I can suggest plants, answer care doubts, explain leaf problems, guide checkout and help with Razorpay setup.</span>
+                    <strong>Halo! Saya asisten tanaman pintar Anda.</strong>
+                    <span>Saya dapat merekomendasikan tanaman, menjawab pertanyaan perawatan, menjelaskan gejala daun, membantu keranjang, dan mendengarkan pertanyaan suara dalam Bahasa Indonesia.</span>
                 </div>
             </div>
             <div class="chat-suggestions" id="chatSuggestions">
-                <button type="button" data-question="Suggest beginner plants">Beginner plants</button>
-                <button type="button" data-question="Plants under 300">Under ₹300</button>
-                <button type="button" data-question="Why are leaves turning yellow?">Yellow leaves</button>
+                <button type="button" data-question="Rekomendasi tanaman untuk pemula">Tanaman pemula</button>
+                <button type="button" data-question="Tanaman di bawah Rp50.000">Di bawah Rp50.000</button>
+                <button type="button" data-question="Mengapa daun menguning?">Daun menguning</button>
             </div>
             <form class="chat-form" id="chatForm">
-                <button type="button" class="voice-btn" id="voiceBtn" title="Speak">🎙️</button>
-                <input type="text" id="chatInput" placeholder="Ask naturally, e.g. best indoor plant for bedroom" autocomplete="off">
-                <button type="submit">Send</button>
+                <button type="button" class="voice-btn" id="voiceBtn" title="Mulai berbicara dalam Bahasa Indonesia" aria-label="Mulai input suara Bahasa Indonesia">🎙️</button>
+                <input type="text" id="chatInput" placeholder="Ketik atau bicara, mis. tanaman indoor untuk pemula" autocomplete="off">
+                <button type="submit">Kirim</button>
             </form>
         </div>
     </section>

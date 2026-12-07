@@ -1,19 +1,28 @@
 {% extends "base.html" %}
-{% block title %}Plant Care Tips | Akshaya AI Plant Shop{% endblock %}
+{% block title %}Tips Perawatan Tanaman | Smart Plant Nursery{% endblock %}
 {% block content %}
 <section class="page-hero small">
     <div class="container">
-        <span class="eyebrow">Plant Care Guide</span>
-        <h1>Simple care tips for healthy plants</h1>
-        <p>Use these standard tips for indoor plants, succulents, herbs and flowering plants.</p>
+        <span class="eyebrow">Panduan Perawatan Tanaman</span>
+        <h1>Tips praktis untuk menjaga tanaman tetap sehat</h1>
+        <p>Gunakan panduan dasar berikut untuk merawat tanaman dalam ruangan, sukulen, tanaman herbal, dan tanaman berbunga.</p>
     </div>
 </section>
-<section class="container section tips-grid">
-    <article class="tip-card"><span>💧</span><h3>Watering</h3><p>Check the top soil before watering. Indoor plants usually prefer watering once in 5 to 7 days, while succulents need less water.</p></article>
-    <article class="tip-card"><span>☀️</span><h3>Sunlight</h3><p>Most indoor plants prefer bright indirect sunlight. Flowering plants need more sunlight to bloom properly.</p></article>
-    <article class="tip-card"><span>🪴</span><h3>Soil</h3><p>Use well-draining potting mix. Succulents need sandy soil. Herbs grow better in compost-rich garden soil.</p></article>
-    <article class="tip-card"><span>🌱</span><h3>Fertilizer</h3><p>Apply organic compost or balanced liquid fertilizer once a month during the active growth period.</p></article>
-    <article class="tip-card"><span>🦠</span><h3>Disease Care</h3><p>Remove yellow or infected leaves early. Avoid overwatering and keep good airflow around the plant.</p></article>
-    <article class="tip-card"><span>✂️</span><h3>Pruning</h3><p>Trim dried leaves and weak branches to encourage fresh growth and maintain shape.</p></article>
+<section class="container section">
+    <div class="tips-grid">
+        <article class="tip-card"><span>💧</span><h3>Penyiraman</h3><p>Periksa lapisan atas tanah sebelum menyiram. Tanaman dalam ruangan umumnya disiram setiap 5–7 hari sekali, sedangkan sukulen membutuhkan air lebih sedikit.</p></article>
+        <article class="tip-card"><span>☀️</span><h3>Cahaya Matahari</h3><p>Sebagian besar tanaman dalam ruangan menyukai cahaya terang tidak langsung. Tanaman berbunga membutuhkan sinar matahari lebih banyak agar mekar optimal.</p></article>
+        <article class="tip-card"><span>🪴</span><h3>Media Tanam</h3><p>Gunakan campuran media tanam dengan drainase baik. Sukulen memerlukan tanah berpasir, sedangkan tanaman herbal tumbuh baik di tanah kebun kaya kompos.</p></article>
+        <article class="tip-card"><span>🌱</span><h3>Pemupukan</h3><p>Berikan pupuk kompos organik atau pupuk cair seimbang sebulan sekali selama masa pertumbuhan aktif tanaman.</p></article>
+        <article class="tip-card"><span>🦠</span><h3>Penanganan Penyakit</h3><p>Segera buang daun yang menguning atau terinfeksi. Hindari penyiraman berlebihan dan jaga sirkulasi udara di sekitar tanaman.</p></article>
+        <article class="tip-card"><span>✂️</span><h3>Pemangkasan</h3><p>Pangkas daun yang mengering dan batang lemah secara berkala untuk merangsang pertumbuhan tunas baru dan menjaga bentuk tanaman.</p></article>
+    </div>
+    <div class="feature-band" style="margin-top: 36px;">
+        <div>
+            <h2>Jadwalkan Penyiraman Tanaman Anda</h2>
+            <p>Gunakan fitur pengingat penyiraman agar Anda tidak lupa merawat koleksi tanaman di rumah.</p>
+        </div>
+        <a class="btn primary" href="{{ url_for('reminders') }}">Buka Pengingat Penyiraman</a>
+    </div>
 </section>
 {% endblock %}

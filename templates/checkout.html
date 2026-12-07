@@ -1,39 +1,40 @@
 {% extends "base.html" %}
-{% block title %}Checkout | Akshaya AI Plant Shop{% endblock %}
+{% block title %}Pembayaran | Smart Plant Nursery{% endblock %}
 {% block content %}
 <section class="page-hero small">
     <div class="container">
-        <span class="eyebrow">Secure Checkout</span>
-        <h1>Complete your order</h1>
+        <span class="eyebrow">Pembayaran Aman</span>
+        <h1>Selesaikan pesanan Anda</h1>
+        <p>Lengkapi alamat pengiriman dan pilih metode pembayaran yang diinginkan.</p>
     </div>
 </section>
 <section class="container section checkout-grid">
     <form class="checkout-form card-panel" id="checkoutForm">
-        <h2>Delivery Details</h2>
+        <h2>Detail Pengiriman</h2>
         <div class="two-col">
-            <label>Full Name<input name="customer_name" required placeholder="Enter your name"></label>
-            <label>Phone<input name="phone" required placeholder="9876543210"></label>
+            <label>Nama Lengkap<input name="customer_name" required placeholder="Masukkan nama lengkap Anda"></label>
+            <label>Nomor Telepon<input name="phone" required placeholder="081234567890"></label>
         </div>
-        <label>Email<input type="email" name="email" required placeholder="name@example.com"></label>
-        <label>Address<textarea name="address" required placeholder="House no, street, area"></textarea></label>
+        <label>Email<input type="email" name="email" required placeholder="nama@contoh.com"></label>
+        <label>Alamat Lengkap<textarea name="address" required placeholder="Nomor rumah, nama jalan, kelurahan/kecamatan"></textarea></label>
         <div class="two-col">
-            <label>City<input name="city" required></label>
-            <label>Pincode<input name="pincode" required></label>
+            <label>Kota<input name="city" required placeholder="Contoh: Jakarta"></label>
+            <label>Kode Pos<input name="pincode" required placeholder="Contoh: 12345"></label>
         </div>
-        <h3>Payment Method</h3>
+        <h3>Metode Pembayaran</h3>
         <div class="payment-options">
-            <label><input type="radio" name="payment_method" value="cod" checked> Cash on Delivery</label>
-            <label><input type="radio" name="payment_method" value="razorpay"> Online Payment using Razorpay</label>
+            <label><input type="radio" name="payment_method" value="cod" checked> Bayar di Tempat (COD)</label>
+            <label><input type="radio" name="payment_method" value="razorpay"> Pembayaran Online (Razorpay - IDR)</label>
         </div>
-        <button class="btn primary full" type="submit">Place Order</button>
-        <p class="muted">Razorpay works after adding your real test/live keys. Cash on Delivery works immediately for project demo.</p>
+        <button class="btn primary full" type="submit">Buat Pesanan</button>
+        <p class="muted small-note">Pembayaran online Razorpay aktif setelah kunci API ditambahkan di berkas .env. Metode COD langsung siap digunakan untuk demonstrasi.</p>
     </form>
     <aside class="card-panel">
-        <h2>Cart Preview</h2>
+        <h2>Ringkasan Keranjang</h2>
         <div id="checkoutItems" class="checkout-items"></div>
-        <div class="summary-row"><span>Subtotal</span><strong id="checkoutSubtotal">₹0</strong></div>
-        <div class="summary-row"><span>Delivery</span><strong id="checkoutDelivery">₹0</strong></div>
-        <div class="summary-row total"><span>Total</span><strong id="checkoutTotal">₹0</strong></div>
+        <div class="summary-row"><span>Subtotal</span><strong id="checkoutSubtotal">Rp0</strong></div>
+        <div class="summary-row"><span>Ongkos Kirim</span><strong id="checkoutDelivery">Rp0</strong></div>
+        <div class="summary-row total"><span>Total</span><strong id="checkoutTotal">Rp0</strong></div>
         <div id="orderResult" class="order-result"></div>
     </aside>
 </section>

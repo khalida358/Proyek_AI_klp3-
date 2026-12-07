@@ -1,22 +1,23 @@
 {% extends "base.html" %}
-{% block title %}Cart | Akshaya AI Plant Shop{% endblock %}
+{% block title %}Keranjang Belanja | Smart Plant Nursery{% endblock %}
 {% block content %}
 <section class="page-hero small">
     <div class="container">
-        <span class="eyebrow">Shopping Cart</span>
-        <h1>Your selected plants</h1>
+        <span class="eyebrow">Keranjang Belanja</span>
+        <h1>Tanaman pilihan Anda</h1>
+        <p>Periksa kembali daftar tanaman dan jumlah pesanan sebelum melanjutkan ke pembayaran.</p>
     </div>
 </section>
 <section class="container section cart-layout">
     <div class="cart-items" id="cartItems"></div>
     <aside class="cart-summary card-panel">
-        <h2>Order Summary</h2>
-        <div class="summary-row"><span>Subtotal</span><strong id="summarySubtotal">₹0</strong></div>
-        <div class="summary-row"><span>Delivery</span><strong id="summaryDelivery">₹0</strong></div>
-        <div class="summary-row total"><span>Total</span><strong id="summaryTotal">₹0</strong></div>
-        <p class="muted">Free delivery on orders above ₹999.</p>
-        <a class="btn primary full" href="{{ url_for('checkout') }}">Proceed to Checkout</a>
-        <button class="btn ghost full" id="clearCartBtn">Clear Cart</button>
+        <h2>Ringkasan Pesanan</h2>
+        <div class="summary-row"><span>Subtotal</span><strong id="summarySubtotal">Rp0</strong></div>
+        <div class="summary-row"><span>Ongkos Kirim</span><strong id="summaryDelivery">Rp0</strong></div>
+        <div class="summary-row total"><span>Total</span><strong id="summaryTotal">Rp0</strong></div>
+        <p class="muted">Gratis ongkos kirim untuk pesanan di atas Rp150.000 (di bawahnya Rp15.000).</p>
+        <a class="btn primary full" href="{{ url_for('checkout') }}">Lanjut ke Pembayaran</a>
+        <button class="btn ghost full" id="clearCartBtn" type="button">Kosongkan Keranjang</button>
     </aside>
 </section>
 {% endblock %}

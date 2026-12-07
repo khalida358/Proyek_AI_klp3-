@@ -1,32 +1,54 @@
 {% extends "base.html" %}
-{% block title %}{{ plant.name }} | Akshaya AI Plant Shop{% endblock %}
+{% block title %}{{ plant.name }} | Smart Plant Nursery{% endblock %}
 {% block content %}
-<section class="container section details-grid">
-    <div class="details-visual">
-        <span>{{ plant.image_emoji }}</span>
-        <small>{{ plant.category }}</small>
-    </div>
-    <div class="details-copy">
-        <span class="eyebrow">{{ plant.category }} Plant</span>
-        <h1>{{ plant.name }}</h1>
-        <p class="lead">{{ plant.description }}</p>
-        <div class="price-line">₹{{ plant.price }} <span>{{ plant.stock }} plants in stock</span></div>
-        <div class="care-grid">
-            <div><strong>Sunlight</strong><p>{{ plant.sunlight }}</p></div>
-            <div><strong>Water</strong><p>{{ plant.water }}</p></div>
-            <div><strong>Soil</strong><p>{{ plant.soil }}</p></div>
-            <div><strong>Fertilizer</strong><p>{{ plant.fertilizer }}</p></div>
+<section class="container section">
+    <a class="back-link" href="{{ url_for('plants') }}">← Kembali ke Katalog Tanaman</a>
+    <div class="details-grid">
+        <div class="details-visual {% if plant.image_url %}has-photo{% endif %}">
+            {% if plant.image_url %}
+            <img src="{{ plant.image_url }}" alt="Foto tanaman {{ plant.name }}">
+            {% else %}
+            <span>{{ plant.image_emoji }}</span>
+            {% endif %}
+            <small>{{ plant.category }}</small>
         </div>
-        <div class="details-actions">
-            <button class="btn primary add-cart-btn" data-id="{{ plant.id }}" data-name="{{ plant.name }}" data-price="{{ plant.price }}" data-emoji="{{ plant.image_emoji }}" data-stock="{{ plant.stock }}">Add to Cart</button>
-            <a class="btn secondary" href="{{ url_for('plants') }}">Continue Shopping</a>
+        <div class="details-copy">
+            <span class="eyebrow">Kategori {{ plant.category }}</span>
+            <h1>{{ plant.name }}</h1>
+            <p class="lead">{{ plant.description }}</p>
+            <div class="chips" style="margin-bottom: 14px;">
+                <span>Tingkat Perawatan: {{ plant.difficulty }}</span>
+                <span>Ukuran: {{ plant.size }}</span>
+            </div>
+            <div class="price-line">
+                {{ plant.price|rupiah }}
+                <span>{{ plant.stock }} tanaman tersedia</span>
+            </div>
+            <p class="muted" style="margin-bottom: 18px;"><strong>Manfaat:</strong> {{ plant.benefits }}</p>
+            <div class="care-grid">
+                <div><strong>☀️ Cahaya Matahari</strong><p>{{ plant.sunlight }}</p></div>
+                <div><strong>💧 Penyiraman</strong><p>{{ plant.water }}</p></div>
+                <div><strong>🪴 Media Tanam</strong><p>{{ plant.soil }}</p></div>
+                <div><strong>🌱 Pemupukan</strong><p>{{ plant.fertilizer }}</p></div>
+            </div>
+            <div class="details-actions">
+                {% if plant.stock and plant.stock > 0 and plant.price and plant.price > 0 %}
+                <button class="btn primary add-cart-btn" data-id="{{ plant.id }}" data-name="{{ plant.name }}" data-price="{{ plant.price }}" data-emoji="{{ plant.image_emoji }}" data-image="{{ plant.image_url or '' }}" data-stock="{{ plant.stock }}">Tambah ke Keranjang</button>
+                {% else %}
+                <button class="btn secondary" type="button" disabled>{{ 'Stok Habis' if not plant.stock or plant.stock <= 0 else 'Harga Belum Tersedia' }}</button>
+                {% endif %}
+                <a class="btn secondary" href="{{ url_for('plants') }}">Lanjut Belanja</a>
+            </div>
         </div>
     </div>
 </section>
 
 {% if related %}
 <section class="container section">
-    <div class="section-title"><h2>Related Plants</h2></div>
+    <div class="section-title">
+        <span class="eyebrow">Rekomendasi Serupa</span>
+        <h2>Tanaman Terkait</h2>
+    </div>
     <div class="product-grid">
         {% for p in related %}
         {% include "partials/plant_card.html" %}

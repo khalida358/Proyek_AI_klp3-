@@ -23,12 +23,12 @@ CLASS_INDEX_PATH = os.path.join(BASE_DIR, "models", "class_indices.json")
 IMAGE_SIZE = (224, 224)
 
 ADVICE_MAP: Dict[str, str] = {
-    "healthy": "The leaf looks healthy. Keep the plant in suitable light, water only when required, and check leaves weekly.",
-    "leaf spot": "Possible leaf spot detected. Remove affected leaves, avoid watering on leaves, improve airflow, and use an organic fungicide if the issue spreads.",
-    "blight": "Possible blight symptom detected. Isolate the plant, cut infected parts, avoid overhead watering, and keep the plant in airy indirect light.",
-    "rust": "Possible rust-like infection detected. Remove infected leaves and keep foliage dry. Use suitable fungicide if symptoms continue.",
-    "powdery mildew": "Possible powdery mildew detected. Improve ventilation, avoid overcrowding, and remove heavily affected leaves.",
-    "yellow": "Yellowing may be due to overwatering, low sunlight, or nutrient deficiency. Let soil dry slightly and give bright indirect light.",
+    "healthy": "Daun tampak sehat. Pertahankan pencahayaan yang sesuai, siram seperlunya, dan periksa daun secara rutin setiap minggu.",
+    "leaf spot": "Terdeteksi kemungkinan bercak daun. Pangkas daun yang terdampak, hindari menyiram langsung ke daun, perbaiki sirkulasi udara, dan gunakan fungisida organik bila menyebar.",
+    "blight": "Terdeteksi kemungkinan gejala hawar daun. Pisahkan tanaman, potong bagian yang terinfeksi, hindari penyiraman dari atas, dan tempatkan di area sejuk dengan sirkulasi udara baik.",
+    "rust": "Terdeteksi kemungkinan infeksi karat daun. Buang daun yang terinfeksi dan jaga permukaan daun tetap kering. Gunakan fungisida yang sesuai jika gejala berlanjut.",
+    "powdery mildew": "Terdeteksi kemungkinan embun tepung. Tingkatkan ventilasi udara, hindari penempatan tanaman terlalu rapat, dan buang daun yang terdampak berat.",
+    "yellow": "Daun menguning dapat disebabkan oleh penyiraman berlebihan, kurang cahaya matahari, atau kekurangan nutrisi. Biarkan media agak mengering dan berikan cahaya terang tidak langsung.",
 }
 
 
@@ -37,7 +37,7 @@ def _safe_advice(label: str) -> str:
     for key, advice in ADVICE_MAP.items():
         if key in clean:
             return advice
-    return "Prediction completed. Compare the symptoms with the plant condition and consult a local nursery expert for severe infection."
+    return "Analisis selesai. Bandingkan gejala yang muncul dengan kondisi tanaman secara langsung dan konsultasikan dengan ahli tanaman jika infeksi berat."
 
 
 @lru_cache(maxsize=1)
@@ -69,12 +69,12 @@ def _predict_with_trained_model(image_path: str):
     preds = model.predict(arr, verbose=0)[0]
     idx = int(np.argmax(preds))
     confidence = float(preds[idx])
-    label = labels.get(idx, "Unknown plant condition")
+    label = labels.get(idx, "Kondisi tanaman tidak diketahui")
     return {
         "disease": label.replace("___", " - ").replace("_", " ").title(),
         "confidence": f"{confidence * 100:.2f}%",
         "advice": _safe_advice(label),
-        "mode": "Trained ML model",
+        "mode": "Model ML terlatih",
     }
 
 
@@ -89,7 +89,7 @@ def _leaf_colour_analysis(image_path: str) -> Tuple[str, str, str]:
     arr = np.asarray(image, dtype=np.float32)
 
     if arr.size == 0:
-        return "Image could not be analysed", "0%", "Please upload a clear JPG/PNG leaf image."
+        return "Gambar tidak dapat dianalisis", "0%", "Mohon unggah foto daun tanaman berformat JPG atau PNG yang jelas."
 
     r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
     brightness = (r + g + b) / 3.0
@@ -119,44 +119,44 @@ def _leaf_colour_analysis(image_path: str) -> Tuple[str, str, str]:
 
     if leaf_ratio < 0.03:
         return (
-            "Leaf not clearly detected",
-            "Low",
-            "Please upload a close-up photo of one leaf against a plain background with good lighting.",
+            "Daun tidak terdeteksi dengan jelas",
+            "Rendah",
+            "Mohon unggah foto jarak dekat satu helai daun dengan latar belakang polos dan pencahayaan cukup.",
         )
     if contrast < 18:
         return (
-            "Image is too blurred for reliable checking",
-            "Low",
-            "Retake the leaf photo in better light and keep the camera steady.",
+            "Gambar terlalu buram untuk diperiksa dengan baik",
+            "Rendah",
+            "Ambil ulang foto daun dengan pencahayaan yang lebih baik dan pastikan kamera stabil.",
         )
     if yellow_ratio > 0.18 and green_ratio < 0.50:
         return (
-            "Yellowing leaf symptom",
-            "Demo confidence: 68%",
-            "Yellowing is commonly caused by overwatering, low sunlight, or nutrient deficiency. Check drainage and water only when top soil is dry.",
+            "Gejala daun menguning",
+            "Keyakinan demo: 68%",
+            "Daun menguning umumnya disebabkan oleh penyiraman berlebihan, kurang sinar matahari, atau kekurangan nutrisi. Periksa drainase pot dan siram hanya saat permukaan tanah kering.",
         )
     if brown_ratio > 0.06 or dark_ratio > 0.06:
         return (
-            "Possible fungal leaf spot or blight symptom",
-            "Demo confidence: 72%",
-            "Remove infected leaves, avoid spraying water on leaves, improve airflow, and keep the plant away from other plants for a few days.",
+            "Kemungkinan gejala bercak daun jamur atau hawar",
+            "Keyakinan demo: 72%",
+            "Buang daun yang terinfeksi, hindari menyemprotkan air ke daun, tingkatkan sirkulasi udara, dan pisahkan tanaman sementara selama beberapa hari.",
         )
     if mildew_ratio > 0.22 and green_ratio < 0.30:
         return (
-            "Possible powdery mildew or pale fungal growth",
-            "Demo confidence: 66%",
-            "Wipe affected leaves gently, improve ventilation, avoid overcrowding, and do not keep leaves wet overnight.",
+            "Kemungkinan embun tepung atau jamur pucat",
+            "Keyakinan demo: 66%",
+            "Lap daun yang terdampak secara perlahan, perbaiki ventilasi, hindari penempatan terlalu rapat, dan jangan biarkan daun basah semalaman.",
         )
     if green_ratio > 0.35 and brown_ratio < 0.08 and yellow_ratio < 0.16:
         return (
-            "Leaf looks mostly healthy",
-            "Demo confidence: 75%",
-            "The uploaded leaf appears mostly healthy. Continue proper watering, sunlight, and monthly observation.",
+            "Daun tampak sehat",
+            "Keyakinan demo: 75%",
+            "Daun yang diunggah tampak sehat. Lanjutkan pola penyiraman, pencahayaan, dan pemantauan rutin bulanan.",
         )
     return (
-        "Basic visual check completed",
-        "Demo confidence: 58%",
-        "No strong disease pattern was detected. For accurate disease identification, train and connect the CNN model using the included training guide.",
+        "Pemeriksaan visual dasar selesai",
+        "Keyakinan demo: 58%",
+        "Tidak terdeteksi pola penyakit yang kuat. Untuk identifikasi penyakit yang lebih akurat, latih dan hubungkan model CNN sesuai panduan pelatihan.",
     )
 
 
@@ -165,4 +165,4 @@ def predict_leaf_disease(image_path: str) -> Dict[str, str]:
     if trained_result:
         return trained_result
     disease, confidence, advice = _leaf_colour_analysis(image_path)
-    return {"disease": disease, "confidence": confidence, "advice": advice, "mode": "Image analysis demo"}
+    return {"disease": disease, "confidence": confidence, "advice": advice, "mode": "Demo analisis gambar"}

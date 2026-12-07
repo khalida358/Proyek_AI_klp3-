@@ -2,6 +2,20 @@ const CHAT_HISTORY_KEY = 'akshayaPlantChatHistoryV2';
 const CHAT_SOUND_KEY = 'akshayaPlantChatSound';
 let lastVoiceInput = false;
 
+const INTENT_LABELS = {
+    greeting: 'sapaan',
+    payment: 'pembayaran',
+    order_help: 'pemesanan',
+    disease: 'penyakit',
+    compare: 'perbandingan',
+    plant_care: 'perawatan',
+    recommendation: 'rekomendasi',
+    reminder: 'pengingat',
+    admin_help: 'admin',
+    empty: 'kosong',
+    general: 'umum'
+};
+
 function escapeHTML(value){
     return String(value || '').replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
 }
@@ -25,22 +39,32 @@ function setChatStatus(text){
     if(status) status.textContent = text;
 }
 
+function formatCardPrice(value){
+    if(value === null || value === undefined || value === '' || Number.isNaN(Number(value)) || Number(value) <= 0){
+        return 'Informasi harga belum tersedia';
+    }
+    return `Rp${Number(value).toLocaleString('id-ID')}`;
+}
+
 function renderPlantCards(cards){
     if(!cards || !cards.length) return '';
-    return `<div class="chat-card-grid">${cards.map(card => `
+    return `<div class="chat-card-grid">${cards.map(card => {
+        const priceValid = card.price !== null && card.price !== undefined && !Number.isNaN(Number(card.price)) && Number(card.price) > 0;
+        return `
         <article class="chat-plant-card">
-            <div class="chat-plant-emoji">${escapeHTML(card.emoji || '🌿')}</div>
+            <div class="chat-plant-emoji">${card.image_url ? `<img src="${escapeHTML(card.image_url)}" alt="${escapeHTML(card.name)}">` : escapeHTML(card.emoji || '🌿')}</div>
             <div class="chat-plant-info">
                 <strong>${escapeHTML(card.name)}</strong>
-                <small>${escapeHTML(card.category || 'Plant')} • ₹${Number(card.price || 0).toLocaleString('en-IN')}</small>
-                <span>${escapeHTML(card.subtitle || 'Easy care plant')}</span>
+                <small>${escapeHTML(card.category || 'Tanaman')} • ${escapeHTML(formatCardPrice(card.price))}</small>
+                <span>${escapeHTML(card.subtitle || 'Perawatan mudah')}</span>
                 <div class="chat-card-actions">
-                    <a href="${escapeHTML(card.url || `/plant/${card.id}`)}">View</a>
-                    <button type="button" class="chat-add-cart" data-id="${escapeHTML(card.id)}" data-name="${escapeHTML(card.name)}" data-price="${escapeHTML(card.price)}" data-emoji="${escapeHTML(card.emoji || '🌿')}" data-stock="${escapeHTML(card.stock || 99)}">Add</button>
+                    <a href="${escapeHTML(card.url || `/plant/${card.id}`)}">Detail</a>
+                    ${priceValid ? `<button type="button" class="chat-add-cart" data-id="${escapeHTML(card.id)}" data-name="${escapeHTML(card.name)}" data-price="${escapeHTML(card.price)}" data-emoji="${escapeHTML(card.emoji || '🌿')}" data-image="${escapeHTML(card.image_url || '')}" data-stock="${escapeHTML(card.stock || 99)}">Tambah</button>` : ''}
                 </div>
             </div>
         </article>
-    `).join('')}</div>`;
+    `;
+    }).join('')}</div>`;
 }
 
 function appendChatMessage(text, type, options = {}){
@@ -69,7 +93,7 @@ function addTypingIndicator(){
     div.innerHTML = '<span></span><span></span><span></span>';
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
-    setChatStatus('Typing a helpful reply...');
+    setChatStatus('Menyiapkan jawaban...');
     return div;
 }
 
@@ -77,7 +101,7 @@ function renderSuggestions(suggestions){
     const wrap = document.getElementById('chatSuggestions');
     if(!wrap) return;
     const clean = (suggestions && suggestions.length ? suggestions : [
-        'Suggest beginner plants', 'Plants under 300', 'Why are leaves yellow?'
+        'Rekomendasi tanaman untuk pemula', 'Tanaman di bawah Rp50.000', 'Mengapa daun menguning?'
     ]).slice(0, 5);
     wrap.innerHTML = clean.map(q => `<button type="button" data-question="${escapeHTML(q)}">${escapeHTML(q)}</button>`).join('');
 }
@@ -101,8 +125,9 @@ async function sendChatMessage(message, options = {}){
         });
         const data = await res.json();
         if(typing) typing.remove();
-        setChatStatus(`Intent: ${data.intent || 'general'} • ready for next question`);
-        appendChatMessage(data.reply || 'I could not prepare a reply. Please try again.', 'bot', {cards:data.cards || []});
+        const label = INTENT_LABELS[data.intent] || 'umum';
+        setChatStatus(`Topik: ${label} • siap membantu`);
+        appendChatMessage(data.reply || 'Maaf, saya belum dapat menyiapkan jawaban. Silakan coba lagi.', 'bot', {cards:data.cards || []});
         renderSuggestions(data.suggestions || []);
         if(isSoundEnabled() || lastVoiceInput){
             speakText(data.speak || data.reply || '');
@@ -110,17 +135,36 @@ async function sendChatMessage(message, options = {}){
         lastVoiceInput = false;
     }catch(err){
         if(typing) typing.remove();
-        setChatStatus('Connection issue');
-        appendChatMessage('Sorry, chatbot connection failed. Please check whether your Flask server is running.', 'bot');
+        setChatStatus('Gangguan koneksi');
+        appendChatMessage('Maaf, koneksi ke asisten gagal. Pastikan server Flask Anda sedang berjalan.', 'bot');
     }
+}
+
+function getIndonesianVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find(v => (v.lang || '').toLowerCase() === 'id-id')
+        || voices.find(v => (v.lang || '').toLowerCase().startsWith('id'))
+        || null;
+}
+
+function prepareIndonesianSpeech(text){
+    return String(text || '')
+        .replace(/Rp\.?\s*([\d.]+)/gi, (_, num) => `${num.replace(/\./g, '')} rupiah`)
+        .replace(/IDR\s*([\d.]+)/gi, (_, num) => `${num.replace(/\./g, '')} rupiah`)
+        .replace(/₹/g, 'rupiah ')
+        .replace(/\s+/g, ' ')
+        .trim();
 }
 
 function speakText(text){
     if(!('speechSynthesis' in window) || !text) return;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text.replace(/₹/g, 'rupees '));
-    utter.lang = 'en-IN';
-    utter.rate = 0.95;
+    const utter = new SpeechSynthesisUtterance(prepareIndonesianSpeech(text));
+    utter.lang = 'id-ID';
+    const indoVoice = getIndonesianVoice();
+    if(indoVoice) utter.voice = indoVoice;
+    utter.rate = 0.98;
     utter.pitch = 1;
     window.speechSynthesis.speak(utter);
 }
@@ -129,7 +173,7 @@ function updateSoundButton(){
     const btn = document.getElementById('soundBtn');
     if(!btn) return;
     btn.textContent = isSoundEnabled() ? '🔊' : '🔇';
-    btn.title = isSoundEnabled() ? 'Voice reply is ON' : 'Voice reply is OFF';
+    btn.title = isSoundEnabled() ? 'Balasan suara AKTIF (Bahasa Indonesia)' : 'Balasan suara NONAKTIF';
 }
 
 function setupVoiceAssistant(){
@@ -139,13 +183,13 @@ function setupVoiceAssistant(){
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(!SpeechRecognition){
-        voiceBtn.title = 'Voice assistant is not supported in this browser';
-        voiceBtn.addEventListener('click', () => appendChatMessage('Voice input works best in Google Chrome. You can still type your question.', 'bot'));
+        voiceBtn.title = 'Fitur pengenalan suara tidak didukung di browser ini';
+        voiceBtn.addEventListener('click', () => appendChatMessage('Fitur suara belum didukung di browser ini. Gunakan Google Chrome atau ketik pertanyaan Anda.', 'bot'));
         return;
     }
 
     const recognition = new SpeechRecognition();
-    recognition.lang = 'en-IN';
+    recognition.lang = 'id-ID';
     recognition.interimResults = true;
     recognition.continuous = false;
     recognition.maxAlternatives = 1;
@@ -153,10 +197,11 @@ function setupVoiceAssistant(){
     voiceBtn.addEventListener('click', function(){
         try{
             voiceBtn.classList.add('listening');
-            setChatStatus('Listening... speak your plant question');
+            setChatStatus('Mendengarkan... silakan berbicara (Bahasa Indonesia)');
             recognition.start();
         }catch(e){
             voiceBtn.classList.remove('listening');
+            setChatStatus('Online • perawatan, belanja & cek penyakit');
         }
     });
 
@@ -169,16 +214,23 @@ function setupVoiceAssistant(){
             else interim += transcript;
         }
         if(input) input.value = finalText || interim;
+        if(interim && !finalText) setChatStatus('Memproses suara Anda...');
         if(finalText.trim()) sendChatMessage(finalText, {fromVoice:true});
     };
 
-    recognition.onerror = function(){
-        appendChatMessage('I could not hear clearly. Please try again or type your question.', 'bot');
+    recognition.onerror = function(event){
+        let msg = 'Suara tidak terdengar jelas. Silakan coba lagi atau ketik pertanyaan Anda.';
+        if(event && event.error === 'not-allowed'){
+            msg = 'Izin mikrofon ditolak. Aktifkan akses mikrofon di browser Anda untuk menggunakan fitur suara.';
+        } else if(event && event.error === 'no-speech'){
+            msg = 'Tidak ada suara yang terdeteksi. Silakan tekan tombol mikrofon dan mulai berbicara.';
+        }
+        appendChatMessage(msg, 'bot');
     };
 
     recognition.onend = function(){
         voiceBtn.classList.remove('listening');
-        setChatStatus('Online • plant care, shopping and disease help');
+        setChatStatus('Online • perawatan, belanja & cek penyakit');
     };
 }
 
@@ -196,9 +248,9 @@ async function clearChat(){
     const box = document.getElementById('chatMessages');
     if(box){
         box.innerHTML = '';
-        appendChatMessage('Chat cleared. Ask me anything about plants, care, disease, cart or payment.', 'bot');
+        appendChatMessage('Percakapan dibersihkan. Tanyakan apa saja seputar tanaman, perawatan, penyakit daun, keranjang, atau pembayaran.', 'bot');
     }
-    renderSuggestions(['Suggest beginner plants', 'Plants under 300', 'Why are leaves turning yellow?']);
+    renderSuggestions(['Rekomendasi tanaman untuk pemula', 'Tanaman di bawah Rp50.000', 'Mengapa daun menguning?']);
 }
 
 document.addEventListener('DOMContentLoaded', function(){
@@ -208,6 +260,10 @@ document.addEventListener('DOMContentLoaded', function(){
     const form = document.getElementById('chatForm');
     const soundBtn = document.getElementById('soundBtn');
     const clearBtn = document.getElementById('clearChat');
+
+    if('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined'){
+        window.speechSynthesis.onvoiceschanged = getIndonesianVoice;
+    }
 
     loadPreviousChat();
     updateSoundButton();
@@ -243,10 +299,11 @@ document.addEventListener('DOMContentLoaded', function(){
                 name:addBtn.dataset.name,
                 price:addBtn.dataset.price,
                 emoji:addBtn.dataset.emoji,
+                image_url:addBtn.dataset.image || '',
                 stock:addBtn.dataset.stock
             });
-            appendChatMessage(`${addBtn.dataset.name} added to your cart. You can continue shopping or checkout.`, 'bot');
-            renderSuggestions(['Checkout help', 'Payment options', 'Suggest similar plants']);
+            appendChatMessage(`${addBtn.dataset.name} berhasil ditambahkan ke keranjang. Anda dapat melanjutkan belanja atau langsung ke pembayaran.`, 'bot');
+            renderSuggestions(['Bantuan checkout', 'Metode pembayaran', 'Lihat tanaman serupa']);
         }
     });
 

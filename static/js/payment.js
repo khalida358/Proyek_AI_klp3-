@@ -3,49 +3,55 @@ function renderCheckoutPreview(){
     if(!list) return;
     const cart = getCart();
     if(cart.length === 0){
-        list.innerHTML = '<p class="muted">Your cart is empty. Please add plants before checkout.</p>';
+        list.innerHTML = '<p class="muted">Keranjang Anda masih kosong. Silakan tambahkan tanaman terlebih dahulu sebelum melakukan pembayaran.</p>';
     } else {
-        list.innerHTML = cart.map(item => `<div class="checkout-mini"><span>${item.emoji || '🌿'} ${item.name} × ${item.quantity}</span><strong>${currency(item.price * item.quantity)}</strong></div>`).join('');
+        list.innerHTML = cart.map(item => `<div class="checkout-mini"><span>${item.name} × ${item.quantity}</span><strong>${currency(item.price * item.quantity)}</strong></div>`).join('');
     }
     const t = totals();
     document.getElementById('checkoutSubtotal').textContent = currency(t.subtotal);
-    document.getElementById('checkoutDelivery').textContent = t.delivery ? currency(t.delivery) : 'Free';
+    document.getElementById('checkoutDelivery').textContent = t.delivery ? currency(t.delivery) : 'Gratis';
     document.getElementById('checkoutTotal').textContent = currency(t.total);
 }
+
 function getCheckoutPayload(form){
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
     data.items = getCart();
     return data;
 }
+
 async function createCodOrder(payload){
     const res = await fetch('/api/order', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
     return res.json();
 }
+
 async function createRazorpayOrder(payload){
     const res = await fetch('/api/payment/create-razorpay-order', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({items:getCart()})});
     const data = await res.json();
-    if(!data.success) throw new Error(data.message || 'Razorpay order failed');
+    if(!data.success) throw new Error(data.message || 'Gagal membuat pesanan Razorpay.');
     return data;
 }
+
 async function handleCheckoutSubmit(e){
     e.preventDefault();
     const result = document.getElementById('orderResult');
     const payload = getCheckoutPayload(e.target);
     if(getCart().length === 0){
-        result.innerHTML = 'Cart is empty. Please add plants first.';
+        result.innerHTML = 'Keranjang belanja masih kosong. Silakan tambahkan tanaman terlebih dahulu.';
         return;
     }
-    result.innerHTML = 'Processing order...';
+    result.innerHTML = 'Memproses pesanan Anda...';
     if(payload.payment_method === 'cod'){
         const data = await createCodOrder(payload);
         if(data.success){
             clearCart();
             renderCheckoutPreview();
-            result.innerHTML = `<strong>Order Placed Successfully!</strong><p>Order No: ${data.order_no}</p><p>Total: ${currency(data.total)}</p><p>Payment: Cash on Delivery</p>`;
-            speakText('Order placed successfully. Thank you for shopping with Akshaya AI Plant Shop.');
+            result.innerHTML = `<strong>Pesanan Berhasil Dibuat!</strong><p>No. Pesanan: ${data.order_no}</p><p>Total: ${currency(data.total)}</p><p>Metode Pembayaran: Bayar di Tempat (COD)</p>`;
+            if(typeof speakText === 'function' && (typeof isSoundEnabled !== 'function' || isSoundEnabled())){
+                speakText('Pesanan berhasil dibuat. Terima kasih telah berbelanja di Smart Plant Nursery.');
+            }
         } else {
-            result.innerHTML = data.message || 'Order failed.';
+            result.innerHTML = data.message || 'Pembuatan pesanan gagal.';
         }
         return;
     }
@@ -55,8 +61,8 @@ async function handleCheckoutSubmit(e){
             key: rzOrder.key_id,
             amount: rzOrder.amount,
             currency: rzOrder.currency,
-            name: 'Akshaya AI Plant Shop',
-            description: 'Plant Purchase',
+            name: 'Smart Plant Nursery',
+            description: 'Pembelian Tanaman',
             order_id: rzOrder.order_id,
             prefill: {name:payload.customer_name, email:payload.email, contact:payload.phone},
             theme: {color:'#1f7a4c'},
@@ -72,10 +78,13 @@ async function handleCheckoutSubmit(e){
                     if(orderData.success){
                         clearCart();
                         renderCheckoutPreview();
-                        result.innerHTML = `<strong>Online Payment Successful!</strong><p>Order No: ${orderData.order_no}</p><p>Payment ID: ${response.razorpay_payment_id}</p>`;
+                        result.innerHTML = `<strong>Pembayaran Online Berhasil!</strong><p>No. Pesanan: ${orderData.order_no}</p><p>ID Pembayaran: ${response.razorpay_payment_id}</p>`;
+                        if(typeof speakText === 'function' && (typeof isSoundEnabled !== 'function' || isSoundEnabled())){
+                            speakText('Pembayaran berhasil dan pesanan Anda telah dikonfirmasi.');
+                        }
                     }
                 } else {
-                    result.innerHTML = verifyData.message || 'Payment verification failed.';
+                    result.innerHTML = verifyData.message || 'Verifikasi pembayaran gagal.';
                 }
             }
         };
@@ -85,6 +94,7 @@ async function handleCheckoutSubmit(e){
         result.innerHTML = err.message;
     }
 }
+
 function initCheckoutPage(){
     renderCheckoutPreview();
     const form = document.getElementById('checkoutForm');

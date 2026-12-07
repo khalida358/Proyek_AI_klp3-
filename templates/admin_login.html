@@ -1,13 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Admin Login | Akshaya AI Plant Shop{% endblock %}
+{% block title %}Masuk Admin | Smart Plant Nursery{% endblock %}
 {% block content %}
+<section class="page-hero small">
+    <div class="container">
+        <span class="eyebrow">Akses Pengelola</span>
+        <h1>Masuk ke Dasbor Admin</h1>
+        <p>Kelola katalog tanaman, stok, harga, dan pantau pesanan pelanggan.</p>
+    </div>
+</section>
 <section class="container section narrow">
     <form class="card-panel" method="post">
-        <h1>Admin Login</h1>
-        <p class="muted">Default demo login: admin / admin123. Change this using environment variables before submission or hosting.</p>
-        <label>Username<input name="username" required></label>
-        <label>Password<input type="password" name="password" required></label>
-        <button class="btn primary" type="submit">Login</button>
+        <h2>Masuk Admin</h2>
+        <p class="muted" style="margin-bottom: 18px;">Kredensial demo bawaan: <strong>admin</strong> / <strong>admin123</strong>. Disarankan mengubahnya melalui variabel lingkungan sebelum publikasi.</p>
+        <label>Nama Pengguna<input name="username" required placeholder="Masukkan nama pengguna"></label>
+        <label>Kata Sandi<input type="password" name="password" required placeholder="Masukkan kata sandi"></label>
+        <button class="btn primary full" type="submit">Masuk</button>
     </form>
 </section>
 {% endblock %}

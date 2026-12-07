@@ -1,0 +1,11 @@
+[
+    "room_light",
+    "room_humidity",
+    "room_temperature",
+    "plant_light",
+    "plant_humidity",
+    "room_temp_min",
+    "room_temp_max",
+    "plant_temp_min",
+    "plant_temp_max"
+]

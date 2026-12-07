@@ -1,14 +1,13 @@
-"""Interactive plant shop chatbot logic.
+"""Logika chatbot interaktif toko tanaman.
 
-This module intentionally avoids paid external AI APIs so the college project
-works offline on localhost. It uses lightweight intent detection, fuzzy plant
-matching, conversation context and product retrieval from the database.
+Modul ini sengaja berjalan secara lokal tanpa API eksternal berbayar agar proyek
+berfungsi offline di localhost. Menggunakan deteksi intensi ringan, pencocokan nama
+tanaman (fuzzy matching), konteks percakapan, dan pengambilan produk dari basis data.
 """
 
 from __future__ import annotations
 
 import difflib
-import random
 import re
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
@@ -17,80 +16,110 @@ STOP_WORDS = {
     "good", "help", "how", "i", "in", "is", "it", "me", "my", "need", "of", "on", "or",
     "plant", "plants", "please", "should", "show", "suggest", "tell", "the", "this", "to",
     "u", "want", "what", "which", "with", "you", "your",
+    "ada", "apa", "apakah", "atau", "bagaimana", "bagi", "bagus", "bantu", "beli", "beri",
+    "buat", "cara", "cari", "coba", "dan", "dari", "dengan", "di", "dong", "ini", "itu",
+    "juga", "kalau", "kamu", "ke", "mana", "mau", "minta", "mohon", "nya", "rekomendasi",
+    "saran", "saya", "sebaiknya", "tampilkan", "tanaman", "tentang", "tolong", "untuk", "yang",
 }
 
 SYMPTOM_KNOWLEDGE = [
     {
-        "keys": ("yellow", "yellowing", "pale", "chlorosis"),
-        "title": "Yellow leaves",
+        "keys": ("yellow", "yellowing", "pale", "chlorosis", "kuning", "menguning", "pucat"),
+        "title": "Daun menguning",
         "advice": (
-            "Yellow leaves are commonly caused by overwatering, poor drainage, low light or nutrient shortage. "
-            "Check whether the top 2 cm of soil is still wet before watering again, keep the pot drainage open, "
-            "and move the plant to bright indirect light."
+            "Daun menguning umumnya disebabkan oleh penyiraman berlebihan, drainase kurang lancar, cahaya terlalu minim, "
+            "atau kekurangan nutrisi. Periksa apakah 2 cm bagian atas tanah masih basah sebelum menyiram kembali, "
+            "pastikan lubang drainase pot tidak tersumbat, dan pindahkan tanaman ke area bercahaya terang tidak langsung."
         ),
     },
     {
-        "keys": ("brown", "tips", "edge", "crispy", "burn"),
-        "title": "Brown or crispy tips",
+        "keys": ("brown", "tips", "edge", "crispy", "burn", "coklat", "cokelat", "ujung", "kering", "gosong", "terbakar"),
+        "title": "Ujung daun coklat atau kering",
         "advice": (
-            "Brown tips usually indicate low humidity, irregular watering, fertilizer burn or harsh direct sun. "
-            "Trim only the dry portion, water deeply when soil is dry, and avoid strong afternoon sunlight for indoor plants."
+            "Ujung daun yang mengering kecokelatan biasanya menandakan kelembapan udara rendah, penyiraman tidak teratur, "
+            "kelebihan pupuk, atau paparan sinar matahari langsung yang terlalu terik. Pangkas bagian yang kering saja, "
+            "siram secukupnya saat media mulai kering, dan hindarkan tanaman dalam ruangan dari terik matahari siang."
         ),
     },
     {
-        "keys": ("spot", "spots", "black", "fungal", "blight", "lesion"),
-        "title": "Leaf spots",
+        "keys": ("spot", "spots", "black", "fungal", "blight", "lesion", "bercak", "bintik", "hitam", "jamur", "busuk"),
+        "title": "Bercak pada daun",
         "advice": (
-            "Leaf spots may be fungal or bacterial, especially when leaves stay wet. Remove badly affected leaves, "
-            "keep air circulation good, water near the soil instead of on leaves, and isolate the plant for a few days."
+            "Bercak daun bisa disebabkan oleh infeksi jamur atau bakteri, terutama bila daun terlalu sering basah. "
+            "Buang daun yang terdampak parah, perbaiki sirkulasi udara, siram langsung ke media tanam (jangan membasahi daun), "
+            "dan pisahkan sementara dari tanaman lain selama beberapa hari."
         ),
     },
     {
-        "keys": ("droop", "drooping", "wilting", "wilt", "soft"),
-        "title": "Drooping plant",
+        "keys": ("droop", "drooping", "wilting", "wilt", "soft", "layu", "lemas", "terkulai", "lunak"),
+        "title": "Tanaman layu atau terkulai",
         "advice": (
-            "Drooping can happen from both underwatering and overwatering. Feel the soil first: if it is dry, water slowly; "
-            "if it is soggy, stop watering and improve drainage."
+            "Tanaman layu dapat terjadi akibat kekurangan air maupun kelebihan air. Raba media tanam terlebih dahulu: "
+            "jika terasa kering sekali, siram perlahan secara merata; jika terasa becek dan lembek, hentikan penyiraman dan perbaiki drainase."
         ),
     },
     {
-        "keys": ("pest", "bugs", "insect", "mealy", "aphid", "whitefly", "mites"),
-        "title": "Pest problem",
+        "keys": ("pest", "bugs", "insect", "mealy", "aphid", "whitefly", "mites", "hama", "kutu", "serangga", "ulat", "tungau"),
+        "title": "Serangan hama tanaman",
         "advice": (
-            "For common pests, isolate the plant, wipe leaves with a damp cloth, and spray mild neem-oil solution in the evening. "
-            "Repeat weekly until pests reduce."
+            "Untuk mengatasi hama umum, pisahkan tanaman yang terinfeksi, bersihkan permukaan daun dengan kain lembap, "
+            "lalu semprotkan larutan minyak nimba (neem oil) dosis ringan pada sore hari. Ulangi seminggu sekali hingga hama berkurang."
         ),
     },
 ]
 
 CATEGORY_HINTS = {
-    "indoor": ("indoor", "room", "bedroom", "office", "desk", "home", "inside"),
-    "outdoor": ("outdoor", "balcony", "garden", "terrace", "outside", "sunny"),
-    "flowering": ("flower", "flowers", "flowering", "colour", "color", "decorative"),
-    "herb": ("herb", "kitchen", "cooking", "mint", "curry", "basil"),
-    "succulent": ("succulent", "cactus", "low water", "less water"),
-    "medicinal": ("medicinal", "medicine", "health", "ayurvedic", "tulsi", "aloe"),
-    "premium": ("premium", "gift", "bonsai", "luxury"),
+    "indoor": ("indoor", "room", "bedroom", "office", "desk", "home", "inside", "dalam ruangan", "ruangan", "kamar", "kantor", "meja", "rumah"),
+    "outdoor": ("outdoor", "balcony", "garden", "terrace", "outside", "sunny", "luar ruangan", "luar", "balkon", "taman", "teras", "halaman"),
+    "flowering": ("flower", "flowers", "flowering", "colour", "color", "decorative", "bunga", "berbunga", "warna"),
+    "herb": ("herb", "kitchen", "cooking", "mint", "curry", "basil", "herbal", "dapur", "masak", "bumbu"),
+    "succulent": ("succulent", "cactus", "low water", "less water", "sukulen", "kaktus", "hemat air", "jarang siram"),
+    "medicinal": ("medicinal", "medicine", "health", "ayurvedic", "tulsi", "aloe", "obat", "kesehatan", "jamu", "lidah buaya"),
+    "premium": ("premium", "gift", "bonsai", "luxury", "hadiah", "kado", "mewah", "koleksi"),
 }
 
 BENEFIT_HINTS = {
-    "beginner": ("beginner", "easy", "low maintenance", "low-maintenance", "new", "first"),
-    "air": ("air", "oxygen", "purify", "purifier", "pollution"),
-    "gift": ("gift", "present", "birthday", "anniversary"),
-    "budget": ("cheap", "budget", "affordable", "low price", "under", "below", "less than"),
+    "beginner": ("beginner", "easy", "low maintenance", "low-maintenance", "new", "first", "pemula", "mudah", "gampang", "simpel"),
+    "air": ("air", "oxygen", "purify", "purifier", "pollution", "udara", "oksigen", "segar", "asri"),
+    "gift": ("gift", "present", "birthday", "anniversary", "hadiah", "kado", "ulang tahun", "suvenir"),
+    "budget": ("cheap", "budget", "affordable", "low price", "under", "below", "less than", "murah", "terjangkau", "hemat", "bawah", "maksimal"),
 }
 
 SUGGESTION_BANK = {
     "start": [
-        "Suggest beginner plants",
-        "Plants under 300",
-        "How often to water Snake Plant?",
-        "Why are leaves turning yellow?",
+        "Rekomendasi tanaman untuk pemula",
+        "Tanaman di bawah Rp50.000",
+        "Seberapa sering menyiram Snake Plant?",
+        "Mengapa daun menguning?",
     ],
-    "care": ["Tell me sunlight need", "What soil is best?", "Fertilizer tips", "Show similar plants"],
-    "shop": ["Add best indoor plant", "Show flowering plants", "Checkout help", "Payment options"],
-    "disease": ["Leaf has brown tips", "Leaf has black spots", "Upload disease image", "Neem oil treatment"],
+    "care": ["Kebutuhan cahaya matahari", "Media tanam yang tepat", "Tips pemupukan", "Lihat tanaman serupa"],
+    "shop": ["Rekomendasi tanaman indoor", "Tampilkan tanaman berbunga", "Bantuan checkout", "Metode pembayaran"],
+    "disease": ["Ujung daun kecokelatan", "Ada bercak hitam di daun", "Buka Cek Penyakit", "Penanganan hama daun"],
 }
+
+
+def _format_rp(price: Any) -> str:
+    if price is None or price == "":
+        return "informasi harga belum tersedia"
+    try:
+        amount = int(price)
+    except (TypeError, ValueError):
+        return "informasi harga belum tersedia"
+    if amount <= 0:
+        return "informasi harga belum tersedia"
+    return "Rp" + f"{amount:,}".replace(",", ".")
+
+
+def _format_rp_speak(price: Any) -> str:
+    if price is None or price == "":
+        return "informasi harga belum tersedia"
+    try:
+        amount = int(price)
+    except (TypeError, ValueError):
+        return "informasi harga belum tersedia"
+    if amount <= 0:
+        return "informasi harga belum tersedia"
+    return f"{amount} rupiah"
 
 
 def _normalise(text: str) -> str:
@@ -104,9 +133,14 @@ def _tokens(text: str) -> List[str]:
 
 
 def _money_limit(text: str) -> Optional[int]:
-    match = re.search(r"(?:under|below|less than|upto|up to|within|budget|₹|rs\.?|rupees?)\s*(\d{2,5})", text, re.I)
+    cleaned = re.sub(r"(\d)\.(\d{3})", r"\1\2", text or "")
+    match = re.search(
+        r"(?:under|below|less than|upto|up to|within|budget|di bawah|bawah|kurang dari|maksimal|maks|anggaran|rp\.?|idr|₹|rs\.?|rupees?)\s*(\d{2,7})",
+        cleaned,
+        re.I,
+    )
     if not match:
-        match = re.search(r"(\d{2,5})\s*(?:budget|rupees?|rs\.?|₹)", text, re.I)
+        match = re.search(r"(\d{2,7})\s*(?:budget|anggaran|rupiah|rp|idr|rupees?|rs\.?|₹)", cleaned, re.I)
     return int(match.group(1)) if match else None
 
 
@@ -134,7 +168,6 @@ def _find_plant_mentions(message: str, plants: List[Dict[str, Any]]) -> List[Dic
     if found:
         return found
 
-    # Fuzzy match multi-word plant names such as "snake" -> "Snake Plant" or spelling mistakes.
     words = _tokens(message)
     if not words:
         return []
@@ -180,13 +213,13 @@ def _score_plant(plant: Dict[str, Any], message: str, budget: Optional[int], cat
             score += 2
     if category and category in plant.get("category", "").lower():
         score += 8
-    if budget and int(plant.get("price", 0)) <= budget:
+    if budget and int(plant.get("price") or 0) > 0 and int(plant.get("price", 0)) <= budget:
         score += 8
     if _matches_hint(text, BENEFIT_HINTS["beginner"]):
-        if "easy" in plant.get("difficulty", "").lower() or "low" in plant.get("description", "").lower():
+        if "easy" in plant.get("difficulty", "").lower() or "mudah" in plant.get("difficulty", "").lower() or "low" in plant.get("description", "").lower():
             score += 7
     if _matches_hint(text, BENEFIT_HINTS["air"]):
-        if "air" in plant.get("benefits", "").lower() or "oxygen" in plant.get("benefits", "").lower():
+        if "air" in plant.get("benefits", "").lower() or "oxygen" in plant.get("benefits", "").lower() or "udara" in plant.get("benefits", "").lower():
             score += 7
     if _matches_hint(text, BENEFIT_HINTS["gift"]):
         if plant.get("category", "").lower() in {"premium", "flowering", "indoor"}:
@@ -204,7 +237,7 @@ def _recommend(plants: List[Dict[str, Any]], message: str, limit: int = 4) -> Li
     if not scored:
         defaults = [p for p in plants if p.get("name") in {"Money Plant", "Snake Plant", "Aloe Vera", "Jade Plant"}]
         return defaults[:limit] if defaults else plants[:limit]
-    scored.sort(key=lambda item: (-item[0], int(item[1].get("price", 0))))
+    scored.sort(key=lambda item: (-item[0], int(item[1].get("price") or 0)))
     return [plant for _, plant in scored[:limit]]
 
 
@@ -215,8 +248,9 @@ def _plant_card(plant: Dict[str, Any]) -> Dict[str, Any]:
         "price": plant["price"],
         "stock": plant.get("stock", 0),
         "emoji": plant.get("emoji") or plant.get("image_emoji") or "🌿",
-        "category": plant.get("category", "Plant"),
-        "subtitle": f"{plant.get('difficulty', 'Easy')} care • {plant.get('sunlight', 'Indirect light')}",
+        "image_url": plant.get("image_url") or "",
+        "category": plant.get("category", "Tanaman"),
+        "subtitle": f"Perawatan {plant.get('difficulty', 'Mudah')} • {plant.get('sunlight', 'Cahaya tidak langsung')}",
         "url": f"/plant/{plant['id']}",
     }
 
@@ -224,20 +258,21 @@ def _plant_card(plant: Dict[str, Any]) -> Dict[str, Any]:
 def _care_reply(plant: Dict[str, Any], message: str) -> str:
     text = _normalise(message)
     name = plant["name"]
-    if any(word in text for word in ("water", "watering", "drink")):
-        return f"For {name}, watering guidance: {plant['water']}. Before watering, touch the top soil; water only if it feels dry."
-    if any(word in text for word in ("sun", "light", "sunlight", "shade")):
-        return f"For {name}, light requirement: {plant['sunlight']}. Avoid sudden harsh sunlight if it is mainly an indoor plant."
-    if any(word in text for word in ("soil", "pot", "mix", "repot")):
-        return f"For {name}, soil requirement: {plant['soil']}. Use a pot with drainage holes so roots do not stay waterlogged."
-    if any(word in text for word in ("fertilizer", "fertiliser", "compost", "feed")):
-        return f"For {name}, fertilizer guidance: {plant['fertilizer']}. Do not over-fertilize during extreme heat or immediately after repotting."
-    if any(word in text for word in ("price", "cost", "rate", "stock", "available")):
-        return f"{name} is available at ₹{plant['price']} and current stock is {plant.get('stock', 0)}. It is listed under {plant.get('category', 'Plants')}."
+    price_str = _format_rp(plant.get("price"))
+    if any(word in text for word in ("water", "watering", "drink", "siram", "menyiram", "air", "minum")):
+        return f"Untuk {name}, panduan penyiraman: {plant['water']}. Sebelum menyiram, sentuh lapisan atas tanah; siram hanya jika terasa kering."
+    if any(word in text for word in ("sun", "light", "sunlight", "shade", "matahari", "cahaya", "sinar", "teduh")):
+        return f"Untuk {name}, kebutuhan cahaya: {plant['sunlight']}. Hindari paparan sinar matahari terik mendadak terutama untuk tanaman dalam ruangan."
+    if any(word in text for word in ("soil", "pot", "mix", "repot", "tanah", "media", "ganti pot")):
+        return f"Untuk {name}, kebutuhan media tanam: {plant['soil']}. Gunakan pot dengan lubang drainase agar akar tidak tergenang air."
+    if any(word in text for word in ("fertilizer", "fertiliser", "compost", "feed", "pupuk", "kompos", "nutrisi")):
+        return f"Untuk {name}, panduan pemupukan: {plant['fertilizer']}. Hindari pemupukan berlebihan saat cuaca sangat panas atau segera setelah pindah pot."
+    if any(word in text for word in ("price", "cost", "rate", "stock", "available", "harga", "biaya", "stok", "tersedia")):
+        return f"{name} memiliki harga {price_str} dengan stok saat ini {plant.get('stock', 0)} unit, termasuk dalam kategori {plant.get('category', 'Tanaman')}."
     return (
-        f"{name} is a {plant.get('difficulty', 'Easy')} care plant. {plant.get('description', '')} "
-        f"Care summary: {plant['sunlight']}; {plant['water']}; soil: {plant['soil']}; fertilizer: {plant['fertilizer']}. "
-        f"Price: ₹{plant['price']}."
+        f"{name} termasuk tanaman dengan tingkat perawatan {plant.get('difficulty', 'Mudah')}. {plant.get('description', '')} "
+        f"Ringkasan perawatan: cahaya {plant['sunlight']}; penyiraman {plant['water']}; media tanam: {plant['soil']}; pupuk: {plant['fertilizer']}. "
+        f"Harga: {price_str}."
     )
 
 
@@ -247,12 +282,12 @@ def _disease_reply(message: str) -> Tuple[str, List[str]]:
     if matched:
         item = matched[0]
         return (
-            f"Possible issue: {item['title']}. {item['advice']} For more accurate result, open Disease Check and upload a clear leaf photo.",
+            f"Kemungkinan gejala: {item['title']}. {item['advice']} Untuk hasil lebih akurat, buka halaman Cek Penyakit lalu unggah foto daun yang jelas.",
             SUGGESTION_BANK["disease"],
         )
     return (
-        "Tell me the visible symptom like yellow leaves, brown tips, black spots, drooping, pests or soft roots. "
-        "You can also use Disease Check to upload a clear leaf photo for image-based analysis.",
+        "Ceritakan gejala yang terlihat pada daun, misalnya daun menguning, ujung kering kecokelatan, bercak hitam, layu, hama, atau akar lunak. "
+        "Anda juga dapat menggunakan fitur Cek Penyakit untuk mengunggah foto daun dan mendapatkan analisis visual.",
         SUGGESTION_BANK["disease"],
     )
 
@@ -260,17 +295,14 @@ def _disease_reply(message: str) -> Tuple[str, List[str]]:
 def _compare_reply(plants: List[Dict[str, Any]]) -> str:
     a, b = plants[:2]
     return (
-        f"Comparison: {a['name']} is priced at ₹{a['price']}, needs {a['sunlight']} and {a['water']}. "
-        f"{b['name']} is priced at ₹{b['price']}, needs {b['sunlight']} and {b['water']}. "
-        f"Choose {a['name']} if you prefer {a.get('benefits', '').lower()}; choose {b['name']} if you prefer {b.get('benefits', '').lower()}."
+        f"Perbandingan: {a['name']} berharga {_format_rp(a.get('price'))}, membutuhkan {a['sunlight']} dan penyiraman {a['water']}. "
+        f"Sementara itu, {b['name']} berharga {_format_rp(b.get('price'))}, membutuhkan {b['sunlight']} dan penyiraman {b['water']}. "
+        f"Pilih {a['name']} jika Anda menyukai manfaat {a.get('benefits', '').lower()}; atau pilih {b['name']} jika menginginkan {b.get('benefits', '').lower()}."
     )
 
 
 def generate_chat_response(message: str, plants: List[Dict[str, Any]], context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """Return a structured chatbot response.
-
-    Response keys: reply, speak, intent, suggestions, cards and context.
-    """
+    """Mengembalikan respons terstruktur untuk asisten chatbot tanaman."""
     context = context or {}
     raw = message or ""
     text = _normalise(raw)
@@ -281,8 +313,8 @@ def generate_chat_response(message: str, plants: List[Dict[str, Any]], context: 
 
     if not text:
         return {
-            "reply": "Please type or speak your question. I can suggest plants, explain care, help with disease symptoms, cart and checkout.",
-            "speak": "Please type or speak your question.",
+            "reply": "Silakan ketik atau ucapkan pertanyaan Anda. Saya dapat merekomendasikan tanaman, menjelaskan perawatan, gejala penyakit, keranjang, dan pembayaran.",
+            "speak": "Silakan ketik atau ucapkan pertanyaan Anda.",
             "intent": "empty",
             "suggestions": SUGGESTION_BANK["start"],
             "cards": [],
@@ -291,44 +323,50 @@ def generate_chat_response(message: str, plants: List[Dict[str, Any]], context: 
 
     plant_mentions = _find_plant_mentions(raw, plants)
     previous_plant = _plant_lookup(plants, context.get("last_plant_id"))
-    care_follow_up = previous_plant and any(word in text for word in ("water", "sun", "light", "soil", "fertilizer", "price", "cost", "stock", "care", "about it", "this plant"))
+    care_follow_up = previous_plant and any(
+        word in text
+        for word in (
+            "water", "sun", "light", "soil", "fertilizer", "price", "cost", "stock", "care", "about it", "this plant",
+            "siram", "air", "matahari", "cahaya", "tanah", "pupuk", "harga", "biaya", "stok", "perawatan", "rawat", "tanaman ini",
+        )
+    )
 
-    if any(greet in text.split() for greet in ("hi", "hello", "hey", "namaste")):
+    if any(greet in text.split() for greet in ("hi", "hello", "hey", "namaste", "halo", "hai", "selamat", "pagi", "siang", "sore", "malam")):
         intent = "greeting"
         reply = (
-            "Hello! I am your interactive plant assistant. You can ask things like: "
-            "best plant for beginners, plants under 300, how to care for Snake Plant, why leaves are yellow, or help me checkout."
+            "Halo! Saya asisten tanaman pintar Anda. Anda bisa bertanya seperti: "
+            "rekomendasi tanaman untuk pemula, tanaman di bawah Rp50.000, cara merawat Snake Plant, mengapa daun menguning, atau bantuan checkout."
         )
         suggestions = SUGGESTION_BANK["start"]
 
-    elif any(word in text for word in ("payment", "razorpay", "upi", "card", "online pay", "cod", "cash")):
+    elif any(word in text for word in ("payment", "razorpay", "upi", "card", "online pay", "cod", "cash", "bayar", "pembayaran", "tunai", "transfer")):
         intent = "payment"
         reply = (
-            "Payment support: Cash on Delivery works directly in this project. Razorpay online payment is already payment-ready; "
-            "add your Razorpay Key ID and Key Secret in the .env file, then restart Flask. The backend creates an order and verifies the payment signature."
+            "Dukungan pembayaran: Metode Bayar di Tempat (COD) langsung aktif pada proyek ini. Pembayaran online Razorpay juga telah siap digunakan "
+            "dengan mata uang IDR setelah Anda menambahkan kunci API pada berkas .env lalu memulai ulang server Flask."
         )
-        suggestions = ["How to checkout?", "Show cart help", "Razorpay setup", "Suggest plants under 500"]
+        suggestions = ["Cara checkout?", "Lihat keranjang", "Rekomendasi tanaman di bawah Rp100.000", "Pengaturan pembayaran"]
 
-    elif any(word in text for word in ("cart", "checkout", "order", "delivery", "shipping", "address")):
+    elif any(word in text for word in ("cart", "checkout", "order", "delivery", "shipping", "address", "keranjang", "pesan", "pesanan", "kirim", "ongkir", "alamat")):
         intent = "order_help"
         reply = (
-            "Ordering flow: open Plants, click Add to Cart, review quantities in Cart, then go to Checkout. "
-            "Orders below ₹999 show a small delivery fee, while higher orders get free delivery in the demo."
+            "Alur pemesanan: buka halaman Katalog Tanaman, klik Tambah ke Keranjang, periksa jumlah di Keranjang, lalu lanjutkan ke halaman Pembayaran. "
+            "Pesanan di atas Rp150.000 mendapatkan gratis ongkos kirim (di bawahnya Rp15.000)."
         )
-        suggestions = ["Show beginner plants", "Payment options", "Plants under 500", "Open checkout"]
+        suggestions = ["Tanaman untuk pemula", "Metode pembayaran", "Tanaman di bawah Rp100.000", "Cara merawat Snake Plant"]
 
-    elif any(word in text for word in ("disease", "sick", "infection", "yellow", "brown", "spots", "spot", "pest", "wilting", "drooping", "fungal", "leaf problem")):
+    elif any(word in text for word in ("disease", "sick", "infection", "yellow", "brown", "spots", "spot", "pest", "wilting", "drooping", "fungal", "leaf problem", "penyakit", "sakit", "infeksi", "kuning", "menguning", "coklat", "cokelat", "bercak", "hama", "layu", "jamur", "masalah daun")):
         intent = "disease"
         reply, suggestions = _disease_reply(raw)
         if plant_mentions:
             context["last_plant_id"] = plant_mentions[0]["id"]
 
-    elif ("compare" in text or " vs " in f" {text} " or " versus " in text) and len(plant_mentions) >= 2:
+    elif ("compare" in text or " vs " in f" {text} " or " versus " in text or "banding" in text) and len(plant_mentions) >= 2:
         intent = "compare"
         reply = _compare_reply(plant_mentions)
         context["last_plant_id"] = plant_mentions[0]["id"]
         cards = [_plant_card(p) for p in plant_mentions[:2]]
-        suggestions = ["Which is easier?", "Add one to cart", "Show similar plants", "Care tips"]
+        suggestions = ["Mana yang lebih mudah?", "Lihat tanaman serupa", "Tips perawatan", "Bantuan checkout"]
 
     elif plant_mentions or care_follow_up:
         intent = "plant_care"
@@ -338,7 +376,15 @@ def generate_chat_response(message: str, plants: List[Dict[str, Any]], context: 
         cards = [_plant_card(plant)]
         suggestions = SUGGESTION_BANK["care"]
 
-    elif any(word in text for word in ("recommend", "suggest", "which", "show", "available", "list", "under", "below", "budget", "beginner", "indoor", "outdoor", "flower", "herb", "succulent", "medicinal", "gift", "air")):
+    elif any(
+        word in text
+        for word in (
+            "recommend", "suggest", "which", "show", "available", "list", "under", "below", "budget", "beginner",
+            "indoor", "outdoor", "flower", "herb", "succulent", "medicinal", "gift", "air",
+            "rekomendasi", "rekomendasikan", "saran", "sarankan", "mana", "tampilkan", "tersedia", "daftar",
+            "bawah", "kurang", "anggaran", "murah", "pemula", "ruangan", "luar", "bunga", "herbal", "sukulen", "obat", "kado", "hadiah", "udara",
+        )
+    ):
         intent = "recommendation"
         recommended = _recommend(plants, raw, limit=4)
         cards = [_plant_card(p) for p in recommended]
@@ -346,44 +392,53 @@ def generate_chat_response(message: str, plants: List[Dict[str, Any]], context: 
             context["last_plant_id"] = recommended[0]["id"]
         budget = _money_limit(raw)
         category = _category_from_message(raw)
+        category_labels = {
+            "indoor": "tanaman dalam ruangan",
+            "outdoor": "tanaman luar ruangan",
+            "flowering": "tanaman berbunga",
+            "herb": "tanaman herbal",
+            "succulent": "tanaman sukulen",
+            "medicinal": "tanaman obat",
+            "premium": "tanaman koleksi premium",
+        }
         intro_bits = []
         if category:
-            intro_bits.append(f"{category} plants")
+            intro_bits.append(category_labels.get(category, f"kategori {category}"))
         if budget:
-            intro_bits.append(f"under ₹{budget}")
-        intro = " and ".join(intro_bits) if intro_bits else "good matching plants"
+            intro_bits.append(f"dengan harga di bawah {_format_rp(budget)}")
+        intro = " ".join(intro_bits) if intro_bits else "pilihan tanaman yang cocok untuk Anda"
         names = ", ".join(p["name"] for p in recommended[:4])
-        reply = f"Here are {intro}: {names}. You can view details or add any plant to cart directly from the cards below."
+        reply = f"Berikut rekomendasi {intro}: {names}. Anda dapat melihat detail atau menambahkannya ke keranjang melalui kartu di bawah."
         suggestions = SUGGESTION_BANK["shop"]
 
-    elif any(word in text for word in ("reminder", "schedule", "notify", "watering time")):
+    elif any(word in text for word in ("reminder", "schedule", "notify", "watering time", "pengingat", "jadwal", "ingatkan", "waktu siram")):
         intent = "reminder"
         reply = (
-            "For watering reminders, open the Watering Reminder page, choose plant name and date, and save it. "
-            "For a final-year demo, browser localStorage reminders are simple and reliable; for production, connect user login and database notifications."
+            "Untuk membuat pengingat penyiraman, buka menu Pengingat pada halaman Tips atau alamat /reminders, "
+            "lalu masukkan nama tanaman dan tanggal penyiraman agar tersimpan di browser Anda."
         )
-        suggestions = ["Snake Plant watering", "Aloe Vera care", "Show reminder page", "Beginner plants"]
+        suggestions = ["Penyiraman Snake Plant", "Perawatan Aloe Vera", "Rekomendasi tanaman untuk pemula", "Tips pemupukan"]
 
-    elif any(word in text for word in ("admin", "dashboard", "login", "stock", "add plant", "delete plant")):
+    elif any(word in text for word in ("admin", "dashboard", "login", "stock", "add plant", "delete plant", "dasbor", "masuk", "stok", "tambah tanaman", "hapus tanaman")):
         intent = "admin_help"
         reply = (
-            "Admin panel is available from the top navigation button. Login with admin/admin123 for demo, then you can add, edit, delete plants and view recent orders and plant requests."
+            "Panel Admin dapat diakses melalui tombol Admin di bilah navigasi atas. Setelah masuk, admin dapat menambah, mengubah, "
+            "dan menghapus data tanaman serta memantau pesanan terbaru dan permintaan tanaman."
         )
-        suggestions = ["How to add plant?", "Stock update", "Show orders", "Back to shop"]
+        suggestions = ["Cara checkout?", "Rekomendasi tanaman untuk pemula", "Metode pembayaran", "Tampilkan tanaman berbunga"]
 
     else:
-        # Friendly fallback: use plant retrieval from message tokens instead of a fixed reply.
         recommended = _recommend(plants, raw, limit=3)
         cards = [_plant_card(p) for p in recommended]
         reply = (
-            "I understood that you need plant-shop help. I can answer about plant care, disease symptoms, recommendations, cart, payment and admin. "
-            "Based on your message, these plants may be relevant. You can also ask a clearer follow-up, for example: 'best indoor plant for low light'."
+            "Saya dapat membantu pertanyaan seputar perawatan tanaman, gejala penyakit daun, rekomendasi produk, keranjang, dan pembayaran. "
+            "Berikut beberapa tanaman yang mungkin sesuai dengan kebutuhan Anda, atau coba tanyakan misalnya: 'rekomendasi tanaman indoor untuk pemula'."
         )
-        suggestions = ["Best indoor plant", "Low water plants", "Plant disease help", "Checkout help"]
+        suggestions = ["Rekomendasi tanaman indoor", "Tanaman hemat air", "Bantuan penyakit daun", "Bantuan checkout"]
 
     return {
         "reply": reply,
-        "speak": reply[:220],
+        "speak": reply[:240],
         "intent": intent,
         "suggestions": suggestions,
         "cards": cards,
@@ -391,6 +446,5 @@ def generate_chat_response(message: str, plants: List[Dict[str, Any]], context: 
     }
 
 
-# Backward compatible helper for older imports/tests.
 def ask(msg: str) -> str:
     return generate_chat_response(msg, [], {})["reply"]

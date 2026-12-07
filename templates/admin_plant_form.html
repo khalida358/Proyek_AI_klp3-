@@ -1,21 +1,39 @@
 {% extends "base.html" %}
-{% block title %}Plant Form | Akshaya AI Plant Shop{% endblock %}
+{% block title %}{{ 'Ubah Data Tanaman' if plant.id else 'Tambah Tanaman Baru' }} | Smart Plant Nursery{% endblock %}
 {% block content %}
+<section class="page-hero small">
+    <div class="container">
+        <span class="eyebrow">Manajemen Inventaris</span>
+        <h1>{{ 'Ubah Data Tanaman' if plant.id else 'Tambah Tanaman Baru' }}</h1>
+        <p>Lengkapi detail tanaman, harga dalam Rupiah (Rp), stok, dan panduan perawatannya.</p>
+    </div>
+</section>
 <section class="container section narrow wide-form">
     <form class="card-panel" method="post">
-        <h1>{{ 'Edit Plant' if plant.id else 'Add New Plant' }}</h1>
-        <div class="two-col"><label>Name<input name="name" value="{{ plant.name or '' }}" required></label><label>Emoji<input name="image_emoji" value="{{ plant.image_emoji or '🌿' }}"></label></div>
-        <div class="two-col"><label>Category<input name="category" value="{{ plant.category or 'Indoor' }}" required></label><label>Price<input type="number" name="price" value="{{ plant.price or '' }}" required></label></div>
-        <div class="two-col"><label>Stock<input type="number" name="stock" value="{{ plant.stock or 10 }}"></label><label>Difficulty<input name="difficulty" value="{{ plant.difficulty or 'Easy' }}"></label></div>
-        <label>Size<input name="size" value="{{ plant.size or 'Medium' }}"></label>
-        <label>Sunlight<input name="sunlight" value="{{ plant.sunlight or '' }}" required></label>
-        <label>Water<input name="water" value="{{ plant.water or '' }}" required></label>
-        <label>Soil<input name="soil" value="{{ plant.soil or '' }}" required></label>
-        <label>Fertilizer<input name="fertilizer" value="{{ plant.fertilizer or '' }}" required></label>
-        <label>Benefits<textarea name="benefits" required>{{ plant.benefits or '' }}</textarea></label>
-        <label>Description<textarea name="description" required>{{ plant.description or '' }}</textarea></label>
-        <button class="btn primary" type="submit">Save Plant</button>
-        <a class="btn ghost" href="{{ url_for('admin') }}">Cancel</a>
+        <div class="two-col">
+            <label>Nama Tanaman<input name="name" value="{{ plant.name or '' }}" required placeholder="Contoh: Monstera Deliciosa"></label>
+            <label>Ikon Emoji<input name="image_emoji" value="{{ plant.image_emoji or '🌿' }}" placeholder="🌿"></label>
+        </div>
+        <div class="two-col">
+            <label>Kategori<input name="category" value="{{ plant.category or 'Indoor' }}" required placeholder="Indoor / Flowering / Succulent"></label>
+            <label>Harga (Rp)<input type="number" name="price" min="0" value="{{ plant.price or '' }}" required placeholder="Contoh: 25000"></label>
+        </div>
+        <div class="two-col">
+            <label>Stok (Unit)<input type="number" name="stock" min="0" value="{{ plant.stock if plant.stock is not none else 10 }}"></label>
+            <label>Tingkat Kesulitan<input name="difficulty" value="{{ plant.difficulty or 'Mudah' }}" placeholder="Sangat Mudah / Mudah / Sedang"></label>
+        </div>
+        <label>Ukuran Tanaman<input name="size" value="{{ plant.size or 'Sedang' }}" placeholder="Kecil / Sedang / Besar"></label>
+        <label>URL / Path Foto Tanaman (Opsional)<input name="image_url" value="{{ plant.image_url or '' }}" placeholder="/static/images/plants/plant_1.jpg"></label>
+        <label>Kebutuhan Cahaya Matahari<input name="sunlight" value="{{ plant.sunlight or '' }}" required placeholder="Contoh: Cahaya terang tidak langsung"></label>
+        <label>Panduan Penyiraman<input name="water" value="{{ plant.water or '' }}" required placeholder="Contoh: Siram 1-2 kali seminggu saat tanah atas kering"></label>
+        <label>Media Tanam / Tanah<input name="soil" value="{{ plant.soil or '' }}" required placeholder="Contoh: Media tanam gembur berdrainase baik"></label>
+        <label>Panduan Pemupukan<input name="fertilizer" value="{{ plant.fertilizer or '' }}" required placeholder="Contoh: Pupuk organik cair sebulan sekali"></label>
+        <label>Manfaat Tanaman<textarea name="benefits" required placeholder="Jelaskan manfaat atau keunggulan tanaman">{{ plant.benefits or '' }}</textarea></label>
+        <label>Deskripsi Lengkap<textarea name="description" required placeholder="Tuliskan deskripsi lengkap tanaman">{{ plant.description or '' }}</textarea></label>
+        <div class="details-actions">
+            <button class="btn primary" type="submit">Simpan Tanaman</button>
+            <a class="btn ghost" href="{{ url_for('admin') }}">Batal</a>
+        </div>
     </form>
 </section>
 {% endblock %}

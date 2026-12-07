@@ -1,14 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Request Plant | Akshaya AI Plant Shop{% endblock %}
+{% block title %}Minta Tanaman | Smart Plant Nursery{% endblock %}
 {% block content %}
-<section class="page-hero small"><div class="container"><span class="eyebrow">Custom Request</span><h1>Request a plant not available in shop</h1></div></section>
+<section class="page-hero small">
+    <div class="container">
+        <span class="eyebrow">Permintaan Khusus</span>
+        <h1>Ajukan tanaman yang belum tersedia di katalog</h1>
+        <p>Tuliskan nama tanaman yang Anda cari, tim nursery kami akan segera menghubungi Anda.</p>
+    </div>
+</section>
 <section class="container section narrow">
     <form class="card-panel" method="post">
-        <label>Your Name<input name="name" required></label>
-        <label>Phone Number<input name="phone" required></label>
-        <label>Plant Name Needed<input name="plant_name" required placeholder="Example: Jasmine, Neem, Orchid"></label>
-        <label>Message<textarea name="message" placeholder="Any pot size, quantity or delivery note"></textarea></label>
-        <button class="btn primary" type="submit">Submit Request</button>
+        <h2>Formulir Permintaan Tanaman</h2>
+        <label>Nama Anda<input name="name" required placeholder="Masukkan nama lengkap"></label>
+        <label>Nomor Telepon<input name="phone" required placeholder="081234567890"></label>
+        <label>Nama Tanaman yang Dibutuhkan<input name="plant_name" required placeholder="Contoh: Melati, Anggrek Bulan, Monstera"></label>
+        <label>Catatan Tambahan<textarea name="message" placeholder="Ukuran pot, jumlah tanaman, atau catatan pengiriman"></textarea></label>
+        <button class="btn primary full" type="submit">Kirim Permintaan</button>
     </form>
 </section>
 {% endblock %}

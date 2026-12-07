@@ -1,22 +1,30 @@
 <article class="product-card">
-    <a class="product-image" href="{{ url_for('plant_details', id=p.id) }}">
+    <a class="product-image {% if p.image_url %}has-photo{% endif %}" href="{{ url_for('plant_details', id=p.id) }}">
+        {% if p.image_url %}
+        <img src="{{ p.image_url }}" alt="Foto tanaman {{ p.name }}" loading="lazy">
+        {% else %}
         <span>{{ p.image_emoji }}</span>
+        {% endif %}
         <small>{{ p.category }}</small>
     </a>
     <div class="product-content">
         <div class="row-between gap">
-            <h3>{{ p.name }}</h3>
-            <span class="price">₹{{ p.price }}</span>
+            <h3><a href="{{ url_for('plant_details', id=p.id) }}">{{ p.name }}</a></h3>
+            <span class="price {% if not p.price or p.price <= 0 %}price-unavailable{% endif %}">{{ p.price|rupiah }}</span>
         </div>
         <p>{{ p.benefits }}</p>
         <div class="chips">
             <span>{{ p.difficulty }}</span>
             <span>{{ p.size }}</span>
-            <span>{{ p.stock }} left</span>
+            <span>Stok: {{ p.stock }}</span>
         </div>
         <div class="card-actions">
-            <a class="btn ghost" href="{{ url_for('plant_details', id=p.id) }}">Details</a>
-            <button class="btn primary add-cart-btn" data-id="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price }}" data-emoji="{{ p.image_emoji }}" data-stock="{{ p.stock }}">Add to Cart</button>
+            <a class="btn ghost" href="{{ url_for('plant_details', id=p.id) }}">Detail</a>
+            {% if p.stock and p.stock > 0 and p.price and p.price > 0 %}
+            <button class="btn primary add-cart-btn" data-id="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price }}" data-emoji="{{ p.image_emoji }}" data-image="{{ p.image_url or '' }}" data-stock="{{ p.stock }}">Tambah</button>
+            {% else %}
+            <button class="btn secondary" type="button" disabled>{{ 'Stok Habis' if not p.stock or p.stock <= 0 else 'Belum Tersedia' }}</button>
+            {% endif %}
         </div>
     </div>
 </article>

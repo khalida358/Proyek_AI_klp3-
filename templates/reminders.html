@@ -1,15 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Plant Reminders | Akshaya AI Plant Shop{% endblock %}
+{% block title %}Pengingat Penyiraman | Smart Plant Nursery{% endblock %}
 {% block content %}
-<section class="page-hero small"><div class="container"><span class="eyebrow">Reminders</span><h1>Watering reminder guide</h1></div></section>
+<section class="page-hero small">
+    <div class="container">
+        <span class="eyebrow">Pengingat Perawatan</span>
+        <h1>Jadwal pengingat penyiraman tanaman</h1>
+        <p>Catat jadwal penyiraman tanaman kesayangan Anda agar tidak terlewat.</p>
+    </div>
+</section>
 <section class="container section narrow">
     <div class="card-panel">
-        <h2>How to use reminders</h2>
-        <p>For this final year project, reminders can be explained as a future enhancement. You can store plant name and watering date in localStorage or database and show alerts when the user opens the site.</p>
-        <label>Plant Name<input id="reminderPlant" placeholder="Money Plant"></label>
-        <label>Reminder Date<input id="reminderDate" type="date"></label>
-        <button class="btn primary" onclick="saveReminder()">Save Reminder</button>
-        <div id="reminderList"></div>
+        <h2>Tambah Pengingat Baru</h2>
+        <p class="muted" style="margin-bottom: 18px;">Simpan nama tanaman dan tanggal penyiraman berikutnya di browser Anda untuk membantu pemantauan perawatan rutin.</p>
+        <label>Nama Tanaman<input id="reminderPlant" placeholder="Contoh: Money Plant"></label>
+        <label>Tanggal Pengingat<input id="reminderDate" type="date"></label>
+        <button class="btn primary" type="button" onclick="saveReminder()">Simpan Pengingat</button>
+        <div id="reminderList" class="reminder-list"></div>
     </div>
 </section>
 {% endblock %}
