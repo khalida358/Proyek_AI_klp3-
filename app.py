@@ -18,6 +18,11 @@ from sqlalchemy import inspect, text
 
 from ai.disease_model import predict_leaf_disease
 from ai.chatbot import generate_chat_response
+from ai.plant_recommender import (
+    parse_environment_description,
+    recommend_plants_with_ann,
+    classify_room_image,
+)
 
 try:
     import razorpay
@@ -278,6 +283,10 @@ def care_tips():
 def disease():
     return render_template("disease.html")
 
+@app.route("/rekomendasi")
+def rekomendasi():
+    return render_template("rekomendasi.html")
+
 @app.route("/reminders")
 def reminders():
     return render_template("reminders.html")
@@ -343,6 +352,74 @@ def chatbot():
 def chatbot_reset():
     session.pop("chat_context", None)
     return jsonify({"success": True, "message": "Riwayat percakapan berhasil dibersihkan."})
+
+@app.route("/api/recommend-environment", methods=["POST"])
+def api_recommend_environment():
+    data = request.get_json(silent=True) or {}
+    description = str(data.get("description", "")).strip()
+    location = str(data.get("location", "")).strip()
+    overrides = data.get("overrides") if isinstance(data.get("overrides"), dict) else {}
+
+    env = parse_environment_description(description, location=location, overrides=overrides)
+    if not env["complete"]:
+        field_labels = {
+            "lokasi": "Lokasi tanaman (Dalam Rumah atau Halaman)",
+            "cahaya": "Kondisi cahaya (redup, sedang, atau sinar matahari langsung)",
+            "suhu": "Suhu lingkungan (mis. 28°C atau sejuk/normal/panas)",
+            "kelembapan": "Kelembapan udara (mis. 65% atau kering/sedang/lembap)",
+        }
+        missing_text = ", ".join(field_labels.get(m, m) for m in env["missing_fields"])
+        return jsonify({
+            "success": False,
+            "incomplete": True,
+            "extracted": env,
+            "missing_fields": env["missing_fields"],
+            "message": f"Informasi lingkungan belum lengkap. Mohon lengkapi bagian berikut tanpa ditebak: {missing_text}.",
+        })
+
+    plants = [plant_to_chat_dict(p) for p in Plant.query.order_by(Plant.id.asc()).all()]
+    result = recommend_plants_with_ann(plants, env, top_k=12)
+    for item in result["recommendations"]:
+        item["price_formatted"] = format_rupiah(item.get("price"))
+
+    return jsonify({
+        "success": True,
+        "incomplete": False,
+        "extracted": env,
+        "recommendations": result["recommendations"],
+        "summary_counts": result["summary_counts"],
+        "total_evaluated": result["total_evaluated"],
+    })
+
+@app.route("/api/classify-room", methods=["POST"])
+def api_classify_room():
+    file = request.files.get("image")
+    if not file or not file.filename:
+        return jsonify({"success": False, "message": "Mohon unggah foto ruangan yang jelas."}), 400
+
+    filename = secure_filename(file.filename)
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if ext not in {"jpg", "jpeg", "png", "webp"}:
+        return jsonify({"success": False, "message": "Hanya gambar berformat JPG, JPEG, PNG, atau WEBP yang diperbolehkan."}), 400
+
+    saved_name = f"room_{uuid.uuid4().hex}_{filename}"
+    path = os.path.join(app.config["UPLOAD_FOLDER"], saved_name)
+    file.save(path)
+    try:
+        res = classify_room_image(path)
+        return jsonify({"success": True, **res})
+    except Exception as exc:
+        return jsonify({
+            "success": False,
+            "message": "Gagal mengenali foto ruangan. Pastikan gambar berformat JPG/PNG yang jelas.",
+            "error": str(exc),
+        }), 500
+    finally:
+        if os.path.exists(path):
+            try:
+                os.remove(path)
+            except OSError:
+                pass
 
 @app.route("/detect", methods=["POST"])
 def detect():

@@ -1,0 +1,369 @@
+{% extends "base.html" %}
+{% block title %}Rekomendasi Tanaman Cerdas (ANN) | Smart Plant Nursery{% endblock %}
+{% block content %}
+<section class="page-hero small">
+    <div class="container">
+        <span class="eyebrow">Rekomendasi Tanaman AI (ANN + CNN)</span>
+        <h1>Cari tanaman yang cocok untuk kondisi rumah atau halaman Anda</h1>
+        <p>Pilih lokasi penempatan dan ceritakan kondisi cahaya, suhu, serta kelembapan di sekitar Anda dengan bahasa sehari-hari. Model Artificial Neural Network (ANN) akan mengevaluasi seluruh 318 tanaman di katalog kami.</p>
+    </div>
+</section>
+
+<section class="container section">
+    <div class="rec-layout">
+        <form class="card-panel rec-form" id="envRecommendForm">
+            <h2>1. Pilih Lokasi Penempatan</h2>
+            <div class="location-picker" role="radiogroup" aria-label="Pilih lokasi tanaman">
+                <label class="loc-option">
+                    <input type="radio" name="location" value="dalam_rumah">
+                    <div class="loc-card">
+                        <span class="loc-icon">🛋️</span>
+                        <div>
+                            <strong>Dalam Rumah</strong>
+                            <small>Ruang tamu, kamar tidur, meja kerja, dapur</small>
+                        </div>
+                    </div>
+                </label>
+                <label class="loc-option">
+                    <input type="radio" name="location" value="halaman">
+                    <div class="loc-card">
+                        <span class="loc-icon">☀️</span>
+                        <div>
+                            <strong>Halaman / Luar Ruangan</strong>
+                            <small>Halaman depan, taman, balkon, teras terbuka</small>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <h2>2. Deskripsikan Kondisi Lingkungan</h2>
+            <p class="muted" style="margin-bottom: 12px;">Sebutkan <strong>kondisi cahaya</strong>, <strong>suhu (°C)</strong>, dan <strong>kelembapan (%)</strong> secara jelas. Sistem tidak akan menebak nilai yang belum Anda sebutkan.</p>
+            <label>Deskripsi Kondisi Lingkungan
+                <textarea id="envDescription" name="description" rows="4" placeholder='Contoh: "Halaman saya terkena sinar matahari langsung selama 5 jam, suhu sekitar 30°C, dan kelembapan 65%."' required></textarea>
+            </label>
+
+            <div class="rec-examples">
+                <span>Contoh cepat:</span>
+                <button type="button" class="example-chip" data-loc="halaman" data-text="Halaman saya terkena sinar matahari langsung selama 5 jam, suhu sekitar 30°C, dan kelembapan 65%.">Halaman Terik 30°C</button>
+                <button type="button" class="example-chip" data-loc="dalam_rumah" data-text="Dalam rumah saya cahayanya redup dekat sudut ruangan ber-AC, suhu sekitar 21°C, dan kelembapan 50%.">Ruang AC Redup 21°C</button>
+                <button type="button" class="example-chip" data-loc="dalam_rumah" data-text="Ruang tamu saya mendapat cahaya terang tidak langsung dekat jendela, suhu 26°C, kelembapan 60%.">Ruang Tamu Terang</button>
+            </div>
+
+            <div id="missingFieldsBox" class="missing-box" style="display: none;">
+                <h3>Informasi Tambahan Diperlukan</h3>
+                <p id="missingMessage" class="muted"></p>
+                <div id="extractedPreview" class="extracted-chips"></div>
+                <div class="missing-inputs">
+                    <label id="wrapMissingLight" style="display: none;">Kondisi Cahaya
+                        <select id="overrideLight">
+                            <option value="">-- Pilih intensitas cahaya --</option>
+                            <option value="Rendah">Rendah (redup / teduh / minim cahaya)</option>
+                            <option value="Sedang">Sedang (terang tidak langsung / dekat jendela)</option>
+                            <option value="Tinggi">Tinggi (sinar matahari langsung)</option>
+                        </select>
+                    </label>
+                    <label id="wrapMissingTemp" style="display: none;">Suhu Lingkungan (°C)
+                        <input type="number" id="overrideTemp" min="-5" max="50" step="0.5" placeholder="Contoh: 28">
+                    </label>
+                    <label id="wrapMissingHumidity" style="display: none;">Kelembapan Udara (%)
+                        <input type="number" id="overrideHumidity" min="5" max="100" step="1" placeholder="Contoh: 65">
+                    </label>
+                </div>
+            </div>
+
+            <div class="rec-submit-row">
+                <button type="submit" class="btn primary" id="recommendSubmitBtn">Analisis &amp; Rekomendasikan Tanaman</button>
+                <button type="button" class="btn secondary" id="envVoiceBtn" title="Sebutkan kondisi lingkungan dalam Bahasa Indonesia">🎙️ Bicara</button>
+            </div>
+        </form>
+
+        <aside class="card-panel room-cnn-card">
+            <span class="pill-tag">Opsional • Model CNN</span>
+            <h3>Kenali Jenis Ruangan dari Foto</h3>
+            <p class="muted">Jika Anda memiliki foto ruangan di dalam rumah, unggah untuk mendeteksi jenis ruangan menggunakan model CNN (MobileNetV2), lalu isi kondisi cahaya, suhu, dan kelembapan Anda.</p>
+            <form id="roomPhotoForm" enctype="multipart/form-data">
+                <label>Unggah Foto Ruangan
+                    <input type="file" id="roomImageInput" name="image" accept="image/jpeg,image/png,image/webp">
+                </label>
+                <div class="image-preview small-preview" id="roomPreview">
+                    <span>🏠</span>
+                    <p>Pratinjau foto ruangan</p>
+                </div>
+                <button type="submit" class="btn ghost full" id="roomClassifyBtn">Deteksi Jenis Ruangan (CNN)</button>
+            </form>
+            <div id="roomClassifyResult" class="order-result"></div>
+        </aside>
+    </div>
+
+    <section id="recommendResultsSection" class="rec-results-wrap" style="display: none;">
+        <div class="card-panel rec-summary-bar">
+            <div>
+                <span class="eyebrow">Hasil Analisis ANN</span>
+                <h2 id="recSummaryTitle">Rekomendasi Tanaman Terbaik</h2>
+                <div id="recSummaryChips" class="extracted-chips"></div>
+            </div>
+            <div id="recStatsBox" class="rec-stats"></div>
+        </div>
+        <div id="recommendGrid" class="rec-grid"></div>
+    </section>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const envForm = document.getElementById('envRecommendForm');
+const descInput = document.getElementById('envDescription');
+const missingBox = document.getElementById('missingFieldsBox');
+const missingMsg = document.getElementById('missingMessage');
+const extractedPreview = document.getElementById('extractedPreview');
+const wrapLight = document.getElementById('wrapMissingLight');
+const wrapTemp = document.getElementById('wrapMissingTemp');
+const wrapHum = document.getElementById('wrapMissingHumidity');
+const overrideLight = document.getElementById('overrideLight');
+const overrideTemp = document.getElementById('overrideTemp');
+const overrideHum = document.getElementById('overrideHumidity');
+const submitBtn = document.getElementById('recommendSubmitBtn');
+const resultsSection = document.getElementById('recommendResultsSection');
+const recGrid = document.getElementById('recommendGrid');
+const recSummaryChips = document.getElementById('recSummaryChips');
+const recStatsBox = document.getElementById('recStatsBox');
+
+function getSelectedLocation(){
+    const checked = document.querySelector('input[name="location"]:checked');
+    return checked ? checked.value : '';
+}
+
+function setLocationRadio(loc){
+    const el = document.querySelector(`input[name="location"][value="${loc}"]`);
+    if(el) el.checked = true;
+}
+
+function resetOverrides(){
+    overrideLight.value = '';
+    overrideTemp.value = '';
+    overrideHum.value = '';
+    missingBox.style.display = 'none';
+}
+
+document.querySelectorAll('.example-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+        setLocationRadio(btn.dataset.loc);
+        descInput.value = btn.dataset.text;
+        resetOverrides();
+    });
+});
+
+descInput.addEventListener('input', () => {
+    // Sembunyikan pesan kekurangan lama jika deskripsi diubah signifikan
+    if(missingBox.style.display !== 'none'){
+        missingBox.dataset.edited = '1';
+    }
+});
+
+function renderExtractedChips(container, ext){
+    const chips = [];
+    chips.push(ext.location_label ? `✅ Lokasi: ${ext.location_label}` : '⚠️ Lokasi belum dipilih');
+    chips.push(ext.light_detail ? `✅ Cahaya: ${ext.light_detail}` : '⚠️ Cahaya belum diketahui');
+    chips.push(ext.temp_detail ? `✅ Suhu: ${ext.temp_detail}` : '⚠️ Suhu belum diketahui');
+    chips.push(ext.humidity_detail ? `✅ Kelembapan: ${ext.humidity_detail}` : '⚠️ Kelembapan belum diketahui');
+    container.innerHTML = chips.map(c => `<span class="ext-chip ${c.startsWith('⚠️') ? 'warn' : 'ok'}">${escapeHTML(c)}</span>`).join('');
+}
+
+function renderRecommendations(data){
+    const ext = data.extracted;
+    renderExtractedChips(recSummaryChips, ext);
+    const counts = data.summary_counts || {};
+    recStatsBox.innerHTML = `
+        <div><strong>${counts['Cocok'] || 0}</strong><span>Cocok</span></div>
+        <div><strong>${counts['Cukup cocok'] || 0}</strong><span>Cukup Cocok</span></div>
+        <div><strong>${data.total_evaluated || 0}</strong><span>Dievaluasi ANN</span></div>
+    `;
+
+    const items = data.recommendations || [];
+    if(!items.length){
+        recGrid.innerHTML = `<div class="empty-state"><h3>Belum ada tanaman yang cukup cocok</h3><p>Coba sesuaikan kembali parameter cahaya, suhu, atau kelembapan lingkungan Anda.</p></div>`;
+    } else {
+        recGrid.innerHTML = items.map(p => {
+            const badgeClass = p.match_label === 'Cocok' ? 'match-good' : 'match-fair';
+            const imgHtml = p.image_url
+                ? `<img src="${escapeHTML(p.image_url)}" alt="Foto tanaman ${escapeHTML(p.name)}" loading="lazy">`
+                : `<span>${escapeHTML(p.emoji || '🌿')}</span>`;
+            const priceValid = p.price !== null && p.price !== undefined && Number(p.price) > 0;
+            return `
+            <article class="rec-card">
+                <a class="product-image ${p.image_url ? 'has-photo' : ''}" href="/plant/${p.id}">
+                    ${imgHtml}
+                    <small>${escapeHTML(p.category)}</small>
+                    <span class="match-badge ${badgeClass}">${escapeHTML(p.match_label)} • ${p.match_percent}%</span>
+                </a>
+                <div class="product-content">
+                    <div class="row-between gap">
+                        <h3><a href="/plant/${p.id}">${escapeHTML(p.name)}</a></h3>
+                        <span class="price">${escapeHTML(p.price_formatted || 'Informasi harga belum tersedia')}</span>
+                    </div>
+                    <p class="rec-reason">${escapeHTML(p.match_reason)}</p>
+                    <div class="chips">
+                        <span>☀️ ${escapeHTML(p.plant_light_label)}</span>
+                        <span>💧 ${escapeHTML(p.plant_humidity_label)}</span>
+                        <span>🌡️ ${escapeHTML(p.temp_range)}</span>
+                    </div>
+                    <div class="rec-care-mini">
+                        <div><strong>Penyiraman:</strong> ${escapeHTML(p.water)}</div>
+                        <div><strong>Media Tanam:</strong> ${escapeHTML(p.soil)}</div>
+                        <div><strong>Pupuk:</strong> ${escapeHTML(p.fertilizer)}</div>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn ghost" href="/plant/${p.id}">Detail</a>
+                        ${priceValid && p.stock > 0
+                            ? `<button type="button" class="btn primary add-cart-btn" data-id="${p.id}" data-name="${escapeHTML(p.name)}" data-price="${p.price}" data-emoji="${escapeHTML(p.emoji || '🌿')}" data-image="${escapeHTML(p.image_url || '')}" data-stock="${p.stock}">Tambah</button>`
+                            : `<button type="button" class="btn secondary" disabled>Stok Habis</button>`}
+                    </div>
+                </div>
+            </article>`;
+        }).join('');
+    }
+    resultsSection.style.display = 'block';
+    resultsSection.scrollIntoView({behavior: 'smooth', block: 'start'});
+
+    if(items.length && typeof speakText === 'function' && (typeof isSoundEnabled !== 'function' || isSoundEnabled())){
+        const topNames = items.slice(0, 3).map(x => x.name).join(', ');
+        speakText(`Berdasarkan analisis kondisi lingkungan Anda, tanaman yang paling direkomendasikan adalah ${topNames}.`);
+    }
+}
+
+envForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Memproses dengan Model ANN...';
+
+    const payload = {
+        location: getSelectedLocation(),
+        description: descInput.value,
+        overrides: {
+            room_light: overrideLight.value,
+            room_temp: overrideTemp.value,
+            room_humidity_pct: overrideHum.value
+        }
+    };
+
+    try{
+        const res = await fetch('/api/recommend-environment', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if(data.incomplete){
+            resultsSection.style.display = 'none';
+            missingBox.style.display = 'block';
+            missingMsg.textContent = data.message;
+            renderExtractedChips(extractedPreview, data.extracted);
+            const mf = data.missing_fields || [];
+            wrapLight.style.display = mf.includes('cahaya') ? 'grid' : 'none';
+            wrapTemp.style.display = mf.includes('suhu') ? 'grid' : 'none';
+            wrapHum.style.display = mf.includes('kelembapan') ? 'grid' : 'none';
+            if(data.extracted && data.extracted.location){
+                setLocationRadio(data.extracted.location);
+            }
+            missingBox.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+        } else if(data.success){
+            missingBox.style.display = 'none';
+            if(data.extracted && data.extracted.location){
+                setLocationRadio(data.extracted.location);
+            }
+            renderRecommendations(data);
+        } else {
+            alert(data.message || 'Gagal memproses rekomendasi.');
+        }
+    }catch(err){
+        alert('Terjadi gangguan koneksi ke server Flask.');
+        console.error(err);
+    }finally{
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Analisis & Rekomendasikan Tanaman';
+    }
+});
+
+// Input suara Bahasa Indonesia langsung ke deskripsi lingkungan
+const envVoiceBtn = document.getElementById('envVoiceBtn');
+if(envVoiceBtn){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+        envVoiceBtn.addEventListener('click', () => alert('Fitur pengenalan suara belum didukung di browser ini. Gunakan Google Chrome atau ketik langsung.'));
+    } else {
+        const rec = new SR();
+        rec.lang = 'id-ID';
+        rec.interimResults = true;
+        rec.continuous = false;
+        envVoiceBtn.addEventListener('click', () => {
+            try{
+                envVoiceBtn.classList.add('listening');
+                envVoiceBtn.textContent = '🎙️ Mendengarkan...';
+                rec.start();
+            }catch(e){}
+        });
+        rec.onresult = (ev) => {
+            let txt = '';
+            for(let i = ev.resultIndex; i < ev.results.length; i++){
+                txt += ev.results[i][0].transcript;
+            }
+            descInput.value = txt;
+        };
+        rec.onend = () => {
+            envVoiceBtn.classList.remove('listening');
+            envVoiceBtn.textContent = '🎙️ Bicara';
+        };
+        rec.onerror = () => {
+            envVoiceBtn.classList.remove('listening');
+            envVoiceBtn.textContent = '🎙️ Bicara';
+        };
+    }
+}
+
+// Klasifikasi Foto Ruangan CNN (Opsional)
+const roomInput = document.getElementById('roomImageInput');
+const roomPreview = document.getElementById('roomPreview');
+const roomForm = document.getElementById('roomPhotoForm');
+const roomResult = document.getElementById('roomClassifyResult');
+const roomBtn = document.getElementById('roomClassifyBtn');
+
+if(roomInput){
+    roomInput.addEventListener('change', function(){
+        const file = this.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = e => { roomPreview.innerHTML = `<img src="${e.target.result}" alt="Pratinjau foto ruangan">`; };
+        reader.readAsDataURL(file);
+    });
+}
+
+if(roomForm){
+    roomForm.addEventListener('submit', async function(e){
+        e.preventDefault();
+        if(!roomInput.files.length){
+            roomResult.innerHTML = 'Pilih foto ruangan terlebih dahulu.';
+            return;
+        }
+        roomBtn.disabled = true;
+        roomBtn.textContent = 'Mendeteksi Ruangan (CNN)...';
+        roomResult.innerHTML = 'Memproses gambar dengan MobileNetV2 CNN...';
+        try{
+            const fd = new FormData(roomForm);
+            const res = await fetch('/api/classify-room', {method: 'POST', body: fd});
+            const data = await res.json();
+            if(data.success){
+                setLocationRadio('dalam_rumah');
+                roomResult.innerHTML = `<strong>Ruangan Terdeteksi: ${escapeHTML(data.room_label_id)}</strong><p style="margin:6px 0 0;">Keyakinan CNN: ${data.confidence}%. Lokasi telah diatur ke <em>Dalam Rumah</em>. Silakan tuliskan kondisi cahaya, suhu, dan kelembapan ruangan tersebut pada formulir di samping.</p>`;
+            } else {
+                roomResult.innerHTML = data.message || 'Gagal mengenali ruangan.';
+            }
+        }catch(err){
+            roomResult.innerHTML = 'Gagal menghubungi server untuk klasifikasi ruangan.';
+        }finally{
+            roomBtn.disabled = false;
+            roomBtn.textContent = 'Deteksi Jenis Ruangan (CNN)';
+        }
+    });
+}
+</script>
+{% endblock %}

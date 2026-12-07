@@ -8,8 +8,9 @@
             <h1>Belanja tanaman sehat dengan panduan perawatan cerdas.</h1>
             <p>Jelajahi beragam tanaman dalam ruangan, tanaman berbunga, herbal, sukulen, hingga bonsai koleksi. Dapatkan bantuan AI instan untuk penyiraman, cahaya, media tanam, pupuk, dan pemeriksaan kesehatan daun.</p>
             <div class="hero-actions">
-                <a class="btn primary" href="{{ url_for('plants') }}">Jelajahi Katalog</a>
-                <a class="btn secondary" href="{{ url_for('disease') }}">Cek Penyakit Daun</a>
+                <a class="btn primary" href="{{ url_for('rekomendasi') }}">Rekomendasi Kondisi Rumah / Halaman</a>
+                <a class="btn secondary" href="{{ url_for('plants') }}">Jelajahi Katalog</a>
+                <a class="btn ghost" href="{{ url_for('disease') }}">Cek Penyakit Daun</a>
             </div>
             <div class="hero-stats">
                 <div><strong>{{ total_plants }}+</strong><span>Jenis Tanaman</span></div>

@@ -22,8 +22,9 @@
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi">☰</button>
             <div class="nav-links" id="navLinks">
                 <a class="{{ 'active' if request.endpoint == 'home' }}" href="{{ url_for('home') }}">Beranda</a>
+                <a class="{{ 'active' if request.endpoint == 'rekomendasi' }}" href="{{ url_for('rekomendasi') }}">Rekomendasi AI</a>
                 <a class="{{ 'active' if request.endpoint in ('plants', 'plant_details') }}" href="{{ url_for('plants') }}">Katalog</a>
-                <a class="{{ 'active' if request.endpoint == 'care_tips' }}" href="{{ url_for('care_tips') }}">Tips Perawatan</a>
+                <a class="{{ 'active' if request.endpoint == 'care_tips' }}" href="{{ url_for('care_tips') }}">Tips</a>
                 <a class="{{ 'active' if request.endpoint == 'disease' }}" href="{{ url_for('disease') }}">Cek Penyakit</a>
                 <a class="{{ 'active' if request.endpoint == 'reminders' }}" href="{{ url_for('reminders') }}">Pengingat</a>
                 <a class="{{ 'active' if request.endpoint == 'request_plant' }}" href="{{ url_for('request_plant') }}">Minta Tanaman</a>
@@ -60,6 +61,7 @@
             </div>
             <div>
                 <h4>Tautan Cepat</h4>
+                <a href="{{ url_for('rekomendasi') }}">Rekomendasi Tanaman AI</a>
                 <a href="{{ url_for('plants') }}">Katalog Tanaman</a>
                 <a href="{{ url_for('care_tips') }}">Tips Perawatan</a>
                 <a href="{{ url_for('disease') }}">Cek Penyakit Daun</a>
@@ -105,8 +107,9 @@
                 </div>
             </div>
             <div class="chat-suggestions" id="chatSuggestions">
-                <button type="button" data-question="Rekomendasi tanaman untuk pemula">Tanaman pemula</button>
-                <button type="button" data-question="Tanaman di bawah Rp50.000">Di bawah Rp50.000</button>
+                <button type="button" data-question="Saya mau tanaman untuk ruang tamu">Tanaman ruang tamu</button>
+                <button type="button" data-question="Tanaman untuk dapur yang tidak terlalu terkena matahari">Tanaman dapur</button>
+                <button type="button" data-question="Saya mau pohon untuk halaman rumah yang panas">Pohon halaman</button>
                 <button type="button" data-question="Mengapa daun menguning?">Daun menguning</button>
             </div>
             <form class="chat-form" id="chatForm">
